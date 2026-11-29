@@ -60,3 +60,12 @@ describe("site map", () => {
     expect(href("audit", "en")).toBe("/en/free-ai-visibility-audit/");
   });
 });
+
+import { abs } from "@/lib/schema";
+describe("abs", () => {
+  it("adds the trailing slash to pages but not to files", () => {
+    expect(abs("/despre")).toBe("https://dragoscatana.com/despre/");
+    expect(abs("/")).toBe("https://dragoscatana.com/");
+    expect(abs("/lucrari/cheesy-media/site-desktop-1440.webp")).toBe("https://dragoscatana.com/lucrari/cheesy-media/site-desktop-1440.webp");
+  });
+});

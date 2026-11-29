@@ -1,7 +1,9 @@
 import { brand, phone, place, sameAs, site } from "./site-config";
 import { services } from "./site-map";
 
-export const abs = (path: string) => `${site.url}${path === "/" ? "/" : path.replace(/\/?$/, "/")}`;
+/** Absolute URL. Pages get the trailing slash (`trailingSlash: true`); files such as images keep their extension. */
+export const abs = (path: string) =>
+  `${site.url}${path === "/" || /\.[a-z0-9]+$/i.test(path) ? path : path.replace(/\/?$/, "/")}`;
 
 export const personSchema = {
   "@type": "Person",
