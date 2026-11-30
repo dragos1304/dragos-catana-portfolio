@@ -453,7 +453,7 @@ export const articles: Article[] = [
       "Cum creezi și optimizezi Google Business Profile (fostul Compania mea pe Google), cum obții recenzii Google corect și ce greșeli să eviți. Ghid pas cu pas.",
     tags: ["Google Business Profile", "SEO local", "Recenzii"],
     date: "2026-11-19",
-    updated: "2026-11-21",
+    updated: "2026-11-29",
     readMin: 8,
     blocks: [
       { t: "p", text: "Când cineva caută „clinică stomatologică lângă mine” sau „avocat Cluj”, primul lucru pe care îl vede de multe ori nu este un site, ci harta cu trei afaceri și profilurile lor Google. Profilul acela vine din Google Business Profile (fostul Google My Business, în română „Compania mea pe Google”): un instrument gratuit de la Google. Pentru multe afaceri locale este cea mai importantă pagină pe care o au, chiar înaintea site-ului." },
@@ -529,6 +529,9 @@ export const articles: Article[] = [
       { q: "Pot adăuga cuvinte-cheie în numele afacerii?", a: "Nu. Numele trebuie să fie exact cel real; cuvintele-cheie adăugate încalcă regulile Google și pot duce la suspendarea profilului." },
       { q: "Am voie să ofer reduceri în schimbul recenziilor?", a: "Nu. Regulile Google interzic recompensele pentru recenzii. Poți cere o recenzie tuturor clienților, fără să oferi ceva în schimb." },
       { q: "Pot cere pacienților să menționeze numele medicului în recenzie?", a: "Nu. Regulile Google pentru recenzii interzic să ceri conținut anume, inclusiv numele unui membru al echipei, și să le dai angajaților un număr-țintă de recenzii. Ceri recenzia, iar clientul scrie ce vrea." },
+      { q: "Cum îmi verific firma pe Google Maps?", a: "Din profil alegi metoda pe care ți-o oferă Google: nu o poți alege tu. De multe ori este un clip video filmat în direct, fără tăieturi, de cel puțin 30 de secunde, cu locația, dovada că afacerea există (firma, produsele, uneltele) și dovada că o administrezi, de exemplu cum descui ușa. Dacă este respins, Google îți spune motivul, corectezi și trimiți din nou din același profil, fără să creezi altul." },
+      { q: "Cum răspund la o recenzie negativă?", a: "Calm, în una-două zile, pe scurt. Mulțumește, recunoaște ce a fost real, spune ce ai schimbat și oferă un telefon sau un e-mail pentru restul discuției. Nu da detalii despre client, mai ales la clinici și cabinete. Dacă recenzia încalcă regulile Google, o raportezi din profil. Viitorii clienți citesc răspunsul tău la fel de atent ca recenzia." },
+      { q: "Merită să cumpăr recenzii Google?", a: "Nu. Regulile Google interzic recenziile false, iar Google le poate șterge și poate restricționa profilul. În Uniunea Europeană, inclusiv în România, publicarea de recenzii false sau plata cuiva să le scrie este o practică comercială interzisă. Recenziile reale vin simplu: le ceri clienților mulțumiți imediat după serviciu, cu un link direct, și răspunzi la fiecare." },
     ],
     related: [
       { href: "/articole/ce-este-seo", label: "Ce este SEO? Ghid simplu" },
@@ -539,6 +542,8 @@ export const articles: Article[] = [
       { href: "/audit-gratuit-vizibilitate-ai", label: "Audit SEO gratuit" },
     ],
     sources: [
+      { label: "Verify your business with a video recording", publisher: "Google Business Profile Help", url: "https://support.google.com/business/answer/14271705?hl=en" },
+      { label: "Directiva (UE) 2019/2161 (Omnibus): recenziile false, practică interzisă", publisher: "EUR-Lex", url: "https://eur-lex.europa.eu/eli/dir/2019/2161/oj" },
       { label: "Introducing new updates to Business Profile (Google My Business devine Google Business Profile)", publisher: "Google Business Profile Community", url: "https://support.google.com/business/thread/133876833/introducing-new-updates-to-business-profile?hl=en" },
       { label: "Profilul companiei: definiție", publisher: "Google Ads Ajutor", url: "https://support.google.com/google-ads/answer/2382892?hl=ro" },
       { label: "Îndrumare pentru a începe să folosiți Google", publisher: "Google Business (România)", url: "https://business.google.com/ro/support/" },
@@ -651,7 +656,7 @@ export const articles: Article[] = [
       "Google Search Console explicat pentru proprietari de afaceri: ce verifici lunar în 15 minute, ce erori poți ignora și ce faci după o actualizare Google.",
     tags: ["SEO", "SEO tehnic"],
     date: "2026-11-23",
-    updated: "2026-11-23",
+    updated: "2026-11-29",
     readMin: 10,
     blocks: [
       { t: "p", text: "Ai primit un e-mail de la Google Search Console care anunță probleme noi de indexare a paginilor și te întrebi dacă s-a stricat site-ul. De cele mai multe ori, nu." },
@@ -727,6 +732,7 @@ export const articles: Article[] = [
       { q: "Pot vedea în Search Console din ce oraș vin clienții?", a: "Nu. Raportul Performanță grupează datele după căutări, pagini, țări, dispozitive, tipul de afișare în rezultate și date calendaristice, dar nu după oraș. Pentru Google Maps contează profilul Google al afacerii, pe care l-am explicat în ghidul despre Google Business Profile." },
       { q: "Se pierd datele dacă schimb site-ul sau web designerul?", a: "Nu, dacă proprietarul verificat ești tu, nu cel care a lucrat la site. Search Console păstrează datele de performanță din ultimele 16 luni, deci cele mai vechi dispar oricum după acest interval." },
       { q: "Search Console îmi arată dacă apar în ChatGPT?", a: "Nu. Search Console arată doar ce se întâmplă în Google, inclusiv în AI Overviews și AI Mode. Pentru ChatGPT, Gemini sau Perplexity, folosești testul manual descris în ghidul despre cum verifici dacă AI îți menționează afacerea." },
+      { q: "Ce fac cu site-ul înainte și după un core update Google?", a: "Nimic grăbit. Înainte, notează clicurile și aparițiile din Search Console, ca să ai cu ce compara, și nu schimba adresele paginilor în timpul actualizării. După, așteaptă ca Google să o anunțe încheiată și încă cel puțin o săptămână, apoi compari o săptămână de după cu una de dinainte. O scădere mică nu cere schimbări mari." },
     ],
     related: [
       { href: "/articole/ce-este-seo", label: "Ce este SEO? Ghid simplu" },

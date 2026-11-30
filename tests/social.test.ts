@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { phone, sameAs, social } from "@/lib/site-config";
 import { personSchema, siteSchema } from "@/lib/schema";
-import { faqs, aiQuestions } from "@/lib/faqs";
+import { faqs, aiQuestions, realQuestions } from "@/lib/faqs";
 
 describe("social links (one source)", () => {
   it("feeds the schema sameAs from the social config, profiles only", () => {
@@ -20,6 +20,6 @@ describe("social links (one source)", () => {
 
 describe("FAQ content", () => {
   it("keeps Romanian and English FAQ lists the same length", () => {
-    for (const set of [faqs, aiQuestions]) for (const [k, v] of Object.entries(set)) expect(v.ro.length, k).toBe(v.en.length);
+    for (const set of [faqs, aiQuestions, realQuestions]) for (const [k, v] of Object.entries(set)) expect(v.ro.length, k).toBe(v.en.length);
   });
 });

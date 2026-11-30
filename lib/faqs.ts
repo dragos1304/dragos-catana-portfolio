@@ -67,6 +67,7 @@ export const faqs = {
       { q: "Apare acum Cheesy Media în răspunsurile ChatGPT?", a: "Nu am măsurat încă asta împreună cu clientul, așa că nu afirm nimic. Când avem testul înainte și după, îl adaug aici." },
       { q: "Pot obține rezultate similare pentru site-ul meu?", a: "Bazele tehnice (viteză, structură, date structurate) se pot aplica oricărui site. Pozițiile în Google și recomandările AI nu pot fi garantate, dar le măsurăm înainte și după." },
       { q: "Ce date structurate are noul site?", a: "ProfessionalService pe fiecare pagină, FAQPage pe prima pagină și BreadcrumbList pe paginile interioare." },
+      { q: "De ce se schimbă scorul Lighthouse dacă n-am modificat nimic?", a: "Scorul este o măsurătoare de laborator și variază de la o rulare la alta, după rețea, dispozitiv și versiunea Lighthouse. De aceea, scorurile din acest studiu au data măsurătorii (18 noiembrie 2026). Rulează testul de mai multe ori și uită-te la valoarea din mijloc, iar dacă ai destul trafic, la datele reale de la vizitatori (Core Web Vitals)." },
       { q: "Ce s-a păstrat din vechiul brand?", a: "Mascota și violetul, folosit acum doar ca accent. Noul design folosește negru, crem și galben." },
     ],
     en: [
@@ -76,6 +77,7 @@ export const faqs = {
       { q: "Does Cheesy Media now appear in ChatGPT answers?", a: "We haven't measured that with the client yet, so I don't claim anything. When we have the before and after test, I'll add it here." },
       { q: "Can I get similar results for my site?", a: "The technical basics (speed, structure, structured data) apply to any site. Google rankings and AI recommendations can't be guaranteed, but we measure them before and after." },
       { q: "What structured data does the new site have?", a: "ProfessionalService on every page, FAQPage on the home page and BreadcrumbList on inner pages." },
+      { q: "Why does the Lighthouse score change when nothing on the site changed?", a: "The score is a lab measurement and varies between runs with the network, the device and the Lighthouse version. That's why the scores in this case study carry the date they were measured (18 November 2026). Run the test several times and look at the middle value, and if you have enough traffic, at real-visitor data (Core Web Vitals)." },
       { q: "What was kept from the old brand?", a: "The mascot and the purple, now used only as an accent. The new design uses black, cream and yellow." },
     ],
   },
@@ -218,3 +220,52 @@ export const faqsRo = {
     { q: "Informațiile de pe site sunt sfaturi personalizate?", a: "Nu. Au caracter general. Pentru afacerea ta, auditul gratuit îți dă recomandări concrete." },
   ],
 } satisfies Record<string, Faq[]>;
+
+/**
+ * Real questions people ask on Romanian Reddit (seo/reddit/QUESTIONS.md, KEYWORD_PLAN.md §9), added 29 Nov 2026.
+ * Appended after `aiQuestions`. No prices, no guarantees; facts checked against Google, EUR-Lex and the CMSR code.
+ */
+export const realQuestions = {
+  newSite: {
+    ro: [
+      { q: "De ce diferă atât de mult ofertele pentru un site?", a: "Din ce intră în ofertă. O ofertă mai mare include de obicei textele, un design făcut de la zero, mai multe runde de modificări, SEO de bază și suport după lansare. Una mică înseamnă de regulă o temă gata făcută, în care îți pui singur conținutul. Compară ofertele pe aceeași listă: pagini, texte, modificări, ce primești după lansare și pe numele cui sunt domeniul și găzduirea." },
+      { q: "Cum aleg un web designer ca să nu iau țeapă?", a: "Cere ca domeniul și găzduirea să fie pe numele tău. Semnează un contract scurt, care spune ce se livrează și până când, și plătește în tranșe, după etape pe care le vezi: design aprobat, site pe un link de test, lansare. Deschide și câteva site-uri făcute de el. La mine, domeniul, conținutul și găzduirea sunt pe numele tău, iar asta scrie în ofertă." },
+      { q: "Contează platforma ca să apar primul în Google?", a: "Mai puțin decât crezi. Google poate pune în primele rezultate un site pe WordPress, pe un builder sau în cod, dacă este rapid pe telefon și clar. Contează mai mult să ai câte o pagină pentru fiecare serviciu, profilul de companie Google complet și site-ul adăugat în Google Search Console. Nimeni nu poate garanta primul loc." },
+      { q: "Mai are rost să plătesc pe cineva, când există AI și site-uri ieftine?", a: "Un site făcut cu AI sau dintr-o temă ieftină te ajută să exiști online. Problemele apar de obicei după: cine îl actualizează, pe numele cui este domeniul, dacă are câte o pagină pentru fiecare serviciu și dacă Google îl găsește. Când plătești un specialist, plătești pentru partea asta: un site pe care clienții îl găsesc și din care te contactează." },
+    ],
+    en: [
+      { q: "Why do website quotes differ so much?", a: "Because of what's in them. A bigger quote usually includes the copy, a design made from scratch, several rounds of changes, basic SEO and support after launch. A small one usually means a ready-made theme you fill in yourself. Compare quotes on the same list: pages, copy, revisions, what you get after launch and whose name the domain and hosting are in." },
+      { q: "How do I choose a web designer without getting burned?", a: "Ask for the domain and hosting to be in your name. Sign a short contract that says what is delivered and by when, and pay in instalments after stages you can see: approved design, the site on a test link, launch. Open a few sites they built. With me, the domain, content and hosting are in your name, and the offer says so." },
+      { q: "Does the platform matter for ranking first on Google?", a: "Less than you think. Google can rank a site on WordPress, a builder or custom code if it is fast on a phone and clear. What matters more is a page for each service, a complete Google Business Profile and the site added to Google Search Console. Nobody can guarantee first place." },
+      { q: "Is it still worth paying someone when there's AI and cheap websites?", a: "A site made with AI or from a cheap theme gets you online. The problems usually come later: who updates it, whose name the domain is in, whether it has a page for each service and whether Google finds it. When you pay a specialist, you pay for that part: a site clients find and contact you from." },
+    ],
+  },
+  seo: {
+    ro: [
+      { q: "Agenție SEO sau freelancer: ce aleg?", a: "Contează mai mult cum lucrează omul decât forma firmei. Cere o listă cu ce se face concret în fiecare lună, un raport cu clicurile și cererile primite, nu doar cu poziții, și dreptul de a pleca oricând, cu tot ce s-a făcut rămânând la tine. Dacă cineva îți garantează locul 1, caută pe altcineva." },
+      { q: "SEO sau reclame plătite, dacă am buget mic?", a: "Nu trebuie să alegi doar una. Reclamele aduc oameni imediat, dar se opresc odată cu bugetul. SEO-ul durează luni, dar rezultatele rămân. Cu buget mic, repară întâi pagina pe care ajung oamenii, pornește reclame mici pe căutări precise, iar căutările care aduc cereri le transformi în pagini pe site." },
+      { q: "Trebuie să mă ocup și de GEO sau ajunge SEO-ul?", a: "Pentru o afacere locală, GEO continuă SEO-ul, nu îl înlocuiește. Asistenții AI se bazează în mare parte pe aceleași surse: site-ul, profilul Google, recenziile și mențiunile despre tine. În plus, ai nevoie de răspunsuri clare pe site la întrebările clienților, de aceleași date despre firmă peste tot și de un test din când în când în ChatGPT." },
+      { q: "Cum găsesc clienți online pentru o firmă mică?", a: "Începe cu locurile unde clienții te caută deja: un profil de companie Google complet și câte o pagină pe site pentru fiecare serviciu, cu zona în care lucrezi și cu felul în care se cere o ofertă. Dacă vinzi altor firme, contactul direct rămâne cel mai rapid, iar site-ul și profilul te ajută să pari serios când te caută după aceea." },
+      { q: "Merită să cumpăr articole cu link pe site-uri mari?", a: "Pentru o afacere locală, de obicei nu este primul pas. Regulile Google consideră spam linkurile cumpărate ca să urci în rezultate, dacă nu sunt marcate ca sponsorizate. Un articol plătit are sens ca reclamă, pe un site citit de clienții tăi. Întreabă întâi câți oameni din orașul sau domeniul tău îl citesc." },
+    ],
+    en: [
+      { q: "SEO agency or freelancer: which should I choose?", a: "How the person works matters more than the company type. Ask for a list of what gets done each month, a report on clicks and enquiries, not only rankings, and the right to leave at any time with everything that was done staying with you. If someone guarantees first place, look elsewhere." },
+      { q: "SEO or paid ads on a small budget?", a: "You don't have to pick one. Ads bring people immediately but stop with the budget. SEO takes months but the results stay. On a small budget, fix the page people land on first, run small ads on precise searches, and turn the searches that bring enquiries into pages on the site." },
+      { q: "Do I also need GEO, or is SEO enough?", a: "For a local business, GEO continues SEO rather than replacing it. AI assistants rely largely on the same sources: your site, your Google profile, reviews and mentions of you. On top of that you need clear answers to clients' questions on the site, the same business details everywhere and an occasional check in ChatGPT." },
+      { q: "How do I find clients online for a small business?", a: "Start where clients already look: a complete Google Business Profile and a page on your site for each service, with the area you serve and how to ask for a quote. If you sell to other businesses, direct contact is still fastest, and your site and profile help you look credible when they look you up afterwards." },
+      { q: "Is it worth buying articles with links on big sites?", a: "For a local business it's usually not the first step. Google's rules treat links bought to climb the rankings as spam unless they are marked as sponsored. A paid article makes sense as advertising, on a site your clients read. First ask how many people in your city or field read it." },
+    ],
+  },
+  maintenance: {
+    ro: [{ q: "Cine îmi face modificări la magazinul WooCommerce dacă nu știu cod?", a: "Le pot face eu sau alt dezvoltator, dar cere trei lucruri: modificările să fie făcute într-o temă-copil sau într-un plugin separat, ca să nu se piardă la actualizări, să fie testate întâi pe o copie a magazinului și să existe un backup complet înainte. Scrie lista exactă de modificări, cu un exemplu pentru fiecare." }],
+    en: [{ q: "Who can change my WooCommerce shop if I don't know code?", a: "I can, or another developer, but ask for three things: the changes go in a child theme or a separate plugin so updates don't wipe them, they are tested on a copy of the shop first, and there is a full backup beforehand. Write the exact list of changes, with an example for each." }],
+  },
+  redesign: {
+    ro: [{ q: "Am magazin online, dar nu vin comenzi. Ce fac greșit?", a: "Uită-te în statisticile magazinului la trei numere: câți oameni intră, câți adaugă în coș și câți ajung la plată. Unde scade brusc numărul, acolo este problema: reclama aduce oamenii greșiți, pagina de produs nu convinge pe telefon sau comanda se finalizează greu. Verifică pe telefon costul livrării, termenul, retururile și metodele de plată." }],
+    en: [{ q: "I have an online shop but no orders. What am I doing wrong?", a: "Look at three numbers in your shop's analytics: how many people visit, how many add to cart and how many reach checkout. Where the number drops sharply is the problem: ads bring the wrong people, the product page doesn't convince on a phone, or checkout is hard. On a phone, check the delivery cost, delivery time, returns and payment options." }],
+  },
+  clinics: {
+    ro: [{ q: "Vreau un site pentru cabinetul stomatologic. La ce să mă aștept?", a: "Un site de cabinet care aduce programări are câte o pagină pentru fiecare tratament, medicii cu poze reale, adresa, programul și un buton de apel vizibil pe telefon, plus programare online sau un formular scurt. Textele respectă regulile de publicitate din codul deontologic al Colegiului Medicilor Stomatologi din România. Nu afișez prețuri fixe: primești o ofertă după o discuție scurtă." }],
+    en: [{ q: "I want a website for my dental practice. What should I expect?", a: "A practice site that brings bookings has a page for each treatment, the dentists with real photos, the address, opening hours and a call button visible on a phone, plus online booking or a short form. The copy follows the advertising rules in the code of ethics of the Romanian College of Dentists (CMSR). I don't publish fixed prices: you get an offer after a short call." }],
+  },
+} satisfies Record<string, Bilingual>;

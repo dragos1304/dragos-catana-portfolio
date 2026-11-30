@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumb, serviceSchema } from "@/lib/schema";
 import { site } from "@/lib/site-config";
 import { href, pageName, type Lang, type PageKey } from "@/lib/site-map";
-import { aiQuestions } from "@/lib/faqs";
+import { aiQuestions, realQuestions } from "@/lib/faqs";
 
 /**
  * The four service pages (redesign, new website, SEO and AI visibility, maintenance), once each, in either language.
@@ -154,7 +154,7 @@ export function RedesignPage({ lang }: { lang: Lang }) {
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{c.example}</p>
         <div className="mt-6"><Button href={href("cheesy", lang)} variant="ghost">{c.exampleCta}</Button></div>
       </Section>
-      <Section id="intrebari" tint><FAQ items={[...c.faq, ...aiQuestions.redesign[lang]]} lang={lang} /></Section>
+      <Section id="intrebari" tint><FAQ items={[...c.faq, ...aiQuestions.redesign[lang], ...realQuestions.redesign[lang]]} lang={lang} /></Section>
       <CtaBand lang={lang} title={c.ctaTitle} text={c.ctaText} />
     </>
   );
@@ -184,11 +184,11 @@ const newSite = {
     cost2: (l: Lang) => <>Primești o ofertă clară după o discuție de 30 de minute. Dacă ai deja un site și vrei doar să-l modernizezi, vezi <a href={href("redesign", l)} className="font-semibold text-orange-ink underline-offset-4 hover:underline">redesign de website</a>. Dacă vrei să știi întâi unde ești acum, începe cu <a href={href("audit", l)} className="font-semibold text-orange-ink underline-offset-4 hover:underline">auditul SEO gratuit</a>. Iar ca să vezi un proiect real, citește <a href={href("cheesy", l)} className="font-semibold text-orange-ink underline-offset-4 hover:underline">studiul de caz Cheesy Media</a>.</>,
     guides: ["ce-este-seo", "10-semne-ca-site-ul-tau-este-depasit", "redesign-site-fara-sa-pierzi-pozitiile-din-google", "google-business-profile-ghid"] as string[] | null,
     faq: [
-      { q: "Ce platformă să aleg?", a: "Pentru clinici, cabinete și servicii locale recomand de regulă un site în Next.js, pentru viteză și control. Dacă vrei să editezi singur vizual, Webflow. Pentru un magazin standard, Shopify. Alegem împreună, după nevoile tale." },
+      { q: "Ce platformă să aleg?", a: "Pentru clinici, cabinete și servicii locale recomand de regulă un site în Next.js, pentru viteză și control. Dacă vrei să editezi singur vizual, Webflow. Pentru un magazin mic, Shopify pornește repede și se ocupă de găzduire și actualizări, WooCommerce îți dă mai mult control, dar actualizările sunt treaba ta, iar platformele românești, ca Gomag sau MerchantPro, vin de obicei cu integrări pentru curieri și facturare. Alegem împreună, după nevoile tale." },
       { q: "Site-ul va fi găsit în Google?", a: "Îl construiesc cu bazele SEO făcute corect: structură, titluri, viteză, date structurate și sitemap. Pozițiile depind apoi de concurență și de timp, iar pentru ele există colaborarea lunară de SEO." },
       { q: "Cine deține site-ul?", a: "Tu. Domeniul, conținutul și contul de găzduire sunt pe numele tău. Stabilim clar asta în ofertă." },
       { q: "Se poate în engleză, franceză sau germană?", a: "Da, ca opțiune suplimentară. Fiecare limbă primește conținut și SEO propriu, nu doar traducere automată." },
-      { q: "Cât costă un site web?", a: "Prețul unui site depinde de numărul de pagini, de funcționalități (programări, formulare, magazin) și de platformă. Nu afișez prețuri fixe: după o discuție scurtă primești o ofertă clară, cu tot ce include." },
+      { q: "Cât costă un site web?", a: "Prețul unui site depinde de numărul de pagini, de cine scrie textele, de funcționalități (programări, formulare, mai multe limbi, magazin) și de platformă. Întreabă și ce plătești în fiecare an: domeniul, găzduirea și actualizările. Nu afișez prețuri fixe: după o discuție scurtă primești o ofertă clară, cu tot ce include." },
       { q: "Cât durează realizarea unui site de prezentare?", a: "Depinde de câte pagini are și de cât de repede avem textele și imaginile. Îți dau un calendar pe etape în ofertă, iar tu vezi progresul la fiecare etapă." },
     ],
     ctaTitle: "Pornești un site nou?", ctaText: `Primești gratuit un audit al prezenței tale online actuale și o direcție clară, în maximum ${site.reply.ro}.`,
@@ -214,11 +214,11 @@ const newSite = {
     cost2: (l: Lang) => <>You get a clear offer after a 30-minute call. If you already have a site and only want to modernise it, see <a href={href("redesign", l)} className="font-semibold text-orange-ink underline-offset-4 hover:underline">website redesign</a>. To know where you stand first, start with the <a href={href("audit", l)} className="font-semibold text-orange-ink underline-offset-4 hover:underline">free audit</a>. And to see a real project, read the <a href={href("cheesy", l)} className="font-semibold text-orange-ink underline-offset-4 hover:underline">Cheesy Media case study</a>.</>,
     guides: null as string[] | null,
     faq: [
-      { q: "Which platform should I choose?", a: "For clinics, law firms and local services I usually recommend a Next.js site, for speed and control. If you want to edit visually yourself, Webflow. For a standard shop, Shopify. We choose together, based on what you need." },
+      { q: "Which platform should I choose?", a: "For clinics, law firms and local services I usually recommend a Next.js site, for speed and control. If you want to edit visually yourself, Webflow. For a small shop, Shopify starts fast and handles hosting and updates, WooCommerce gives more control but the updates are yours, and Romanian platforms such as Gomag or MerchantPro usually come with courier and invoicing integrations. We choose together, based on what you need." },
       { q: "Will the site be found on Google?", a: "I build it with the SEO basics done right: structure, titles, speed, structured data and a sitemap. Rankings then depend on competition and time, which is what monthly SEO is for." },
       { q: "Who owns the website?", a: "You do. The domain, the content and the hosting account are in your name. We state that clearly in the offer." },
       { q: "Can it be in English, French or German?", a: "Yes, as an add-on. Each language gets its own content and SEO, not just an automatic translation." },
-      { q: "How much does a website cost?", a: "It depends on the number of pages, the features (booking, forms, a shop) and the platform. I don't publish fixed prices: after a short call you get a clear offer with everything it includes." },
+      { q: "How much does a website cost?", a: "It depends on the number of pages, who writes the copy, the features (booking, forms, several languages, a shop) and the platform. Also ask what you pay every year: the domain, hosting and updates. I don't publish fixed prices: after a short call you get a clear offer with everything it includes." },
       { q: "How long does a brochure site take?", a: "It depends on how many pages it has and how quickly we have the copy and images. You get a stage-by-stage timeline in the offer, and you see progress at every stage." },
     ],
     ctaTitle: "Starting a new website?", ctaText: `Get a free audit of your current online presence and a clear direction, within ${site.reply.en}.`,
@@ -270,7 +270,7 @@ export function NewSitePage({ lang }: { lang: Lang }) {
         </div>
       </Section>
       {c.guides && <Section id="ghiduri" tint><Guides slugs={c.guides} /></Section>}
-      <Section id="intrebari"><FAQ items={[...c.faq, ...aiQuestions.newSite[lang]]} lang={lang} /></Section>
+      <Section id="intrebari"><FAQ items={[...c.faq, ...aiQuestions.newSite[lang], ...realQuestions.newSite[lang]]} lang={lang} /></Section>
       <CtaBand lang={lang} title={c.ctaTitle} text={c.ctaText} />
     </>
   );
@@ -473,7 +473,7 @@ export function SeoPage({ lang }: { lang: Lang }) {
       {c.guides && <Section id="ghiduri"><Guides title={c.guidesTitle} slugs={c.guides} /></Section>}
 
       <Section id="intrebari" tint>
-        <FAQ items={[...c.faq, ...aiQuestions.seo[lang]]} lang={lang} />
+        <FAQ items={[...c.faq, ...aiQuestions.seo[lang], ...realQuestions.seo[lang]]} lang={lang} />
         {c.faqMore && <p className="mt-8 text-muted">{c.faqMore}</p>}
       </Section>
       <CtaBand lang={lang} />
@@ -580,7 +580,7 @@ export function MaintenancePage({ lang }: { lang: Lang }) {
         </div>
       </Section>
       {c.guides && <Section id="ghiduri" tint><Guides slugs={c.guides} /></Section>}
-      <Section id="intrebari"><FAQ items={[...c.faq, ...aiQuestions.maintenance[lang]]} lang={lang} /></Section>
+      <Section id="intrebari"><FAQ items={[...c.faq, ...aiQuestions.maintenance[lang], ...realQuestions.maintenance[lang]]} lang={lang} /></Section>
       <CtaBand lang={lang} title={c.ctaTitle} text={c.ctaText} />
     </>
   );
