@@ -121,6 +121,7 @@ Pillar **"Ce este SEO"** (live in code) links to the clusters below. Cadence: 2 
 ## 7. AI visibility (ai-visibility)
 - **Crawlers:** robots and Cloudflare allow GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and the rest. Cloudflare (19 Nov 2026): Browser Integrity Check off, Crawler Hints (IndexNow) on, Bot Fight Mode and AI Labyrinth off.
 - **llms.txt:** lists the services, the case study (now with both Lighthouse results) and every article, generated from the site data. Google says its Search and AI features [do not use llms.txt](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide); we keep it for other assistants and agents only, and expect nothing from it in Google.
+- **Real questions (29 Nov 2026):** the 20 most common Romanian Reddit questions on sites, SEO and GEO are mapped to pages and the article queue in `KEYWORD_PLAN.md` §9. New FAQs come from that list first.
 - **Entity consistency:** the same name, city, services and languages appear on the site, in schema and in llms.txt.
 - **Biggest gaps:** off-site signals.
   - Google Business Profile: updated 19 Nov 2026, verification pending.
