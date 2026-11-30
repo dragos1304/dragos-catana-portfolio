@@ -31,7 +31,8 @@ export function seo({ title, description, lang, canonical, languages, article }:
   return {
     title,
     description,
-    alternates: languages ? { canonical, languages } : { canonical },
+    // The Markdown copy of each page (scripts/markdown.mjs), for AI agents.
+    alternates: { canonical, ...(languages ? { languages } : {}), types: { "text/markdown": `${canonical.replace(/\/?$/, "/")}index.md` } },
     openGraph: {
       type: article ? "article" : "website",
       siteName: site.name,

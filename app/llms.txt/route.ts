@@ -37,6 +37,9 @@ ${Object.values(social).filter((p) => p.sameAs).map((p) => `- [${p.name}](${p.ur
 ## Listări în directoare
 ${Object.values(directories).map((d) => `- [${d.name}](${d.url})`).join("\n")}
 
+## Versiuni Markdown
+Fiecare pagină are și o versiune Markdown: adaugă index.md la adresa ei (de exemplu ${site.url}/servicii/index.md) sau cere pagina cu antetul Accept: text/markdown.
+
 ## English version
 The main pages are also available in English, for English-speaking business owners in Romania:
 ${list("en", ["home", ...serviceKeys, "cheesy", "about", "contact"])}

@@ -20,6 +20,13 @@ Options -Indexes
   RewriteCond %{THE_REQUEST} \s/+((?:[^\s?]*/)?)index\.html[\s?]
   RewriteRule ^ https://dragoscatana.com/%1 [L,R=301]
 
+  # Markdown for AI agents: a request that asks for text/markdown gets the page's index.md
+  # (built by scripts/markdown.mjs). Browsers never send that header, so they always get HTML.
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} /$
+  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}index.md -f
+  RewriteRule ^(.*)$ $1index.md [L]
+
   # Trailing slash on folders, straight to HTTPS in one hop. Without this, Apache's mod_dir adds the
   # slash over plain HTTP behind Cloudflare (/servicii -> http://.../servicii/ -> https), a 2-hop chain.
   RewriteCond %{REQUEST_FILENAME} -d
@@ -29,12 +36,26 @@ Options -Indexes
 
 ErrorDocument 404 /404.html
 
+AddType "text/markdown; charset=utf-8" .md
+
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   Header always set Strict-Transport-Security "max-age=31536000"
+
+  # Where agents find the machine-readable files (RFC 8288 Link headers), on every page.
+  Header always append Link "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\""
+  Header always append Link "</sitemap.xml>; rel=\"describedby\"; type=\"application/xml\""
+  # HTML and Markdown share one address: tell caches the answer depends on Accept, and never let a
+  # shared cache (Cloudflare) store the Markdown copy.
+  <FilesMatch "\.(html|md)$">
+    Header append Vary "Accept"
+  </FilesMatch>
+  <FilesMatch "\.md$">
+    Header set Cache-Control "private, no-store"
+  </FilesMatch>
 
   # Hashed build assets and fonts never change
   <FilesMatch "\.(js|css|woff2|webp|avif|png|jpg|jpeg|svg|ico)$">

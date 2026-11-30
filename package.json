@@ -13,7 +13,8 @@
     "seo:health": "node seo/scripts/health.mjs",
     "seo:gsc": "node seo/scripts/gsc.mjs",
     "seo:competitors": "node seo/scripts/competitors.mjs",
-    "seo:syndicate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON seo/scripts/syndicate.mjs"
+    "seo:syndicate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON seo/scripts/syndicate.mjs",
+    "postbuild": "node scripts/markdown.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.75.0",
@@ -29,6 +30,7 @@
     "@types/react-dom": "^19.3.0",
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5",
+    "turndown": "7.2.0",
     "typescript": "^5.9.3",
     "vitest": "^2.1.9"
   }
