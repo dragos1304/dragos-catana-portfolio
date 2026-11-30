@@ -1,6 +1,6 @@
 # Article publishing plan: dragoscatana.com/articole
 
-Run by the scheduled task `dragoscatana-articles` every other Monday at 06:00. Each run picks the **highest-scoring open item in `KEYWORD_PLAN.md`** (the decision engine: keywords, volumes, scores, duplicate guards), or updates an existing page instead when that page already owns the keyword cluster. Each run writes the article with the **rankenstein** skill (`.claude/skills/rankenstein`, brand config `content-state/BRAND.md`, drafts in `content-state/drafts/`). Made 21 Nov 2026.
+Run by the scheduled task `dragoscatana-articles` twice a week, Monday and Thursday at 06:00 (every other Monday until 30 Nov 2026). Each run picks the **highest-scoring open item in `KEYWORD_PLAN.md`** (the decision engine: keywords, volumes, scores, duplicate guards), or updates an existing page instead when that page already owns the keyword cluster. Each run writes the article with the **rankenstein** skill (`.claude/skills/rankenstein`, brand config `content-state/BRAND.md`, drafts in `content-state/drafts/`). Made 21 Nov 2026.
 
 ## One owner per job
 Decided 21 Nov 2026 after checking where rankenstein overlapped the existing pipeline. The scheduled task follows this table.
