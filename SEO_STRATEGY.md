@@ -216,3 +216,10 @@ Sources reviewed: borja (@borjafat), "AI Visibility with Claude" (X thread, 20 N
 
 ### 11.4 Open options for you to decide
 - **A free tool that earns links (borjafat A tier):** for example a free schema generator for clinics and law firms (MedicalClinic / LegalService JSON-LD). Useful, linkable, and on-topic; not started.
+
+## 12. Cloudflare Agent Readiness (30 Nov 2026)
+Scan result after the changes: Level 1 5/5, Link Headers passing.
+- **Markdown for agents:** Cloudflare's own switch needs the Pro plan, so `scripts/markdown.mjs` (postbuild) writes `index.md` next to every page and `.htaccess` serves it for `Accept: text/markdown`. A Cloudflare Cache Rule, "Bypass cache for Markdown requests (AI agents)", keeps Markdown out of the cache, so browsers always get HTML.
+- **Link headers:** `.htaccess` points every page to `/llms.txt` and `/sitemap.xml` (`rel="describedby"`).
+- **Content Signals:** in `app/robots.txt/route.ts`, all "yes".
+- **Not applicable to a brochure site, so deliberately not done:** API Catalog, Auth.md, OAuth discovery and protected resource, A2A Agent Card, Skills Index, MCP Server Card, Web Bot Auth, WebMCP, DNS-AID and the Commerce protocols (ACP, AP2, MPP, UCP, x402). They describe APIs, logins, AI agents, tools or payments the site doesn't have; publishing empty or fake ones would mislead agents. Revisit only if the site gets an API or an agent.
