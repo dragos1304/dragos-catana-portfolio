@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 const list = (lang: "ro" | "en", keys: PageKey[]) =>
   llmsLinks(lang, keys).map((l) => `- [${l.name}](${site.url}${l.path})${l.summary ? `: ${l.summary}` : ""}`).join("\n");
 
-const serviceKeys: PageKey[] = ["services", "redesign", "newSite", "seo", "clinics", "lawFirms", "maintenance", "audit"];
+const serviceKeys: PageKey[] = ["services", "redesign", "newSite", "seo", "geo", "clinics", "lawFirms", "maintenance", "audit"];
 
 export function GET() {
   const body = `# ${site.name}

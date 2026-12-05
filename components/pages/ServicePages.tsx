@@ -15,8 +15,8 @@ import { aiQuestions, realQuestions } from "@/lib/faqs";
  * Article guides and article links are Romanian-only, because the articles are.
  */
 
-const linkCls = "font-semibold text-orange-ink underline underline-offset-4";
-const ui = {
+export const linkCls = "font-semibold text-orange-ink underline underline-offset-4";
+export const ui = {
   ro: { quote: "Cere o ofertă", audit: "Audit gratuit AI", auditLong: "Cere auditul gratuit" },
   en: { quote: "Get a quote", audit: "Free AI audit", auditLong: "Get the free audit" },
 } as const;
@@ -25,7 +25,7 @@ type Meta = { title: string; description: string };
 const meta = (key: PageKey, lang: Lang, m: Meta): Metadata => pageMeta(key, lang, m);
 
 /** Breadcrumb + Service schema + the breadcrumb trail, shared by every service page. */
-function ServiceHead({ k, lang, schemaName, schemaDescription }: { k: PageKey; lang: Lang; schemaName: string; schemaDescription: string }) {
+export function ServiceHead({ k, lang, schemaName, schemaDescription }: { k: PageKey; lang: Lang; schemaName: string; schemaDescription: string }) {
   const crumbs = [
     { name: pageName("home", lang), path: href("home", lang) },
     { name: pageName("services", lang), path: href("services", lang) },
@@ -44,7 +44,7 @@ const Check = ({ items }: { items: readonly string[] }) => (
     {items.map((t) => <li key={t} className="flex gap-3 rounded-md border border-line bg-white p-4"><span aria-hidden className="text-orange-ink">✓</span>{t}</li>)}
   </ul>
 );
-const Cards = ({ items, cols = "md:grid-cols-2" }: { items: readonly (readonly [string, string])[]; cols?: string }) => (
+export const Cards = ({ items, cols = "md:grid-cols-2" }: { items: readonly (readonly [string, string])[]; cols?: string }) => (
   <div className={`mt-8 grid gap-6 ${cols}`}>
     {items.map(([t, d]) => <div key={t} className="rounded-md border border-line p-6"><h3 className="font-serif text-xl font-bold">{t}</h3><p className="mt-2 leading-relaxed text-muted">{d}</p></div>)}
   </div>
@@ -280,7 +280,7 @@ export function NewSitePage({ lang }: { lang: Lang }) {
 
 const seo = {
   ro: {
-    meta: { title: "Optimizare SEO și vizibilitate în ChatGPT (GEO)", description: `Servicii SEO pentru afaceri locale din România: optimizare SEO, SEO local și vizibilitate în ChatGPT, Gemini și Perplexity. Audit SEO gratuit în ${site.reply.ro}.` },
+    meta: { title: "Optimizare SEO și vizibilitate în Google și ChatGPT", description: `Servicii SEO pentru afaceri locale din România: optimizare SEO, SEO local și vizibilitate în ChatGPT, Gemini și Perplexity. Audit SEO gratuit în ${site.reply.ro}.` },
     schemaName: "SEO și optimizare pentru motoare AI", schemaDescription: "Audit, optimizare tehnică și de conținut și colaborare lunară pentru vizibilitate în Google și în răspunsurile ChatGPT, Gemini, Claude și Perplexity.",
     eyebrow: "Serviciul principal",
     h1: <>Optimizare SEO: fii găsit pe Google și recomandat de <em className="font-accent font-normal tracking-normal text-orange-ink">AI</em>.</> as ReactNode,
@@ -325,7 +325,7 @@ const seo = {
     ],
     guidesTitle: "Ghiduri SEO și vizibilitate în AI",
     guides: ["ce-este-seo", "google-business-profile-ghid", "ce-este-geo-optimizare-pentru-motoare-ai", "cum-verifici-daca-ai-iti-mentioneaza-afacerea", "schema-markup-pentru-clinici-si-cabinete"] as string[] | null,
-    faqMore: <>Vrei să citești mai mult? <Link className={linkCls} href="/articole/ce-este-geo-optimizare-pentru-motoare-ai">Ce este GEO și cum diferă de SEO</Link>.</> as ReactNode,
+    faqMore: <>Te interesează doar partea de AI? Vezi serviciul de <Link className={linkCls} href={href("geo", "ro")}>optimizare GEO</Link>.</> as ReactNode,
     faq: [
       { q: "Ce face un consultant SEO, concret?", a: "Verific cum te găsesc oamenii acum, repar ce blochează site-ul tehnic, structurez paginile pe întrebările reale ale clienților, îngrijesc profilul Google și măsor lunar ce s-a schimbat. Totul explicat în limbaj simplu." },
       { q: "Ce este GEO sau AEO?", a: "Generative Engine Optimization (GEO) sau Answer Engine Optimization (AEO) înseamnă să faci o afacere ușor de înțeles și de citat pentru asistenții AI, ca ChatGPT, Gemini, Claude sau Perplexity. Se bazează pe SEO, dar pune accent pe răspunsuri clare, date structurate și informații consecvente în mai multe surse." },
@@ -337,7 +337,7 @@ const seo = {
     ],
   },
   en: {
-    meta: { title: "SEO in Romania and visibility in ChatGPT (GEO)", description: `SEO for local businesses in Romania: search optimisation, local SEO and visibility in ChatGPT, Gemini and Perplexity. Free SEO audit within ${site.reply.en}.` },
+    meta: { title: "SEO in Romania and visibility in Google and ChatGPT", description: `SEO for local businesses in Romania: search optimisation, local SEO and visibility in ChatGPT, Gemini and Perplexity. Free SEO audit within ${site.reply.en}.` },
     schemaName: "SEO and optimisation for AI engines", schemaDescription: "Audit, technical and content optimisation and monthly work for visibility on Google and in ChatGPT, Gemini, Claude and Perplexity answers.",
     eyebrow: "Main service",
     h1: <>SEO: get found on Google and recommended by <em className="font-accent font-normal tracking-normal text-orange-ink">AI</em>.</> as ReactNode,
@@ -382,7 +382,7 @@ const seo = {
     ],
     guidesTitle: "",
     guides: null as string[] | null,
-    faqMore: null as ReactNode,
+    faqMore: <>Only interested in the AI side? See <Link className={linkCls} href={href("geo", "en")}>GEO optimization</Link>.</> as ReactNode,
     faq: [
       { q: "What does an SEO consultant actually do?", a: "I check how people find you now, fix what's blocking the site technically, structure pages around clients' real questions, look after your Google profile and measure every month what changed. All explained in plain words." },
       { q: "What is GEO or AEO?", a: "Generative Engine Optimization (GEO) or Answer Engine Optimization (AEO) means making a business easy to understand and quote for AI assistants like ChatGPT, Gemini, Claude or Perplexity. It builds on SEO, with more weight on clear answers, structured data and consistent information across sources." },

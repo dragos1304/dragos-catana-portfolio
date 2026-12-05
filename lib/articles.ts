@@ -80,6 +80,7 @@ export const articles: Article[] = [
       { q: "Cum văd dacă GEO funcționează?", a: "Pui lunar aceleași întrebări reale în asistenții AI și notezi dacă apari, pe ce loc și cum ești descris. Pentru Google, raportul pentru AI generativ din Search Console arată de câte ori apari în AI Overviews și AI Mode." },
     ],
     related: [
+      { href: "/servicii/optimizare-geo/", label: "Serviciul de optimizare GEO" },
       { href: "/articole/cum-alegi-agentie-seo", label: "Cum alegi o agenție SEO sau un consultant" },
       { href: "/servicii/seo-vizibilitate-ai", label: "SEO și vizibilitate în AI" },
       { href: "/audit-gratuit-vizibilitate-ai", label: "Audit gratuit AI" },
