@@ -38,6 +38,13 @@ const PAGES = {
 } as const satisfies Record<string, Page>;
 
 export type PageKey = keyof typeof PAGES;
+
+/**
+ * Built but not published: left out of the sitemap and llms.txt, and their route folders start with "_"
+ * so Next skips them. The calculator waits for approved prices (PRICING.md §3): to publish it, rename
+ * app/(ro)/_calculator-cost-site and app/(en)/en/_website-cost-calculator without the "_" and remove it here.
+ */
+export const UNPUBLISHED: ReadonlySet<PageKey> = new Set<PageKey>(["calculator"]);
 const page = (k: PageKey): Page => PAGES[k];
 
 /** The page's path in a language; Romanian-only pages fall back to their Romanian path. */
@@ -83,6 +90,7 @@ export function nav(lang: Lang) {
 export function sitemapEntries() {
   const entries: { path: string; languages?: Record<string, string> }[] = [];
   for (const k of Object.keys(PAGES) as PageKey[]) {
+    if (UNPUBLISHED.has(k)) continue;
     const p = page(k);
     const languages = p.en ? { ro: p.ro, en: p.en, "x-default": p.ro } : undefined;
     entries.push({ path: p.ro, languages });
@@ -135,7 +143,7 @@ export function serviceOptions(lang: Lang) {
 /** llms.txt links for a language, built from the same entries. */
 export function llmsLinks(lang: Lang, keys: PageKey[]) {
   return keys
-    .filter((k) => lang === "ro" || hasTwin(k))
+    .filter((k) => !UNPUBLISHED.has(k) && (lang === "ro" || hasTwin(k)))
     .map((k) => {
       const s = page(k).summary;
       const summary = s ? (lang === "en" ? s.en : s.ro) : undefined;
