@@ -22,21 +22,21 @@ Prices as each site shows them; "de la" = starting price. Most prices exclude VA
 | NEUROWEB / seopic / Nexo | Abonament SEO | de la 600 lei / 2.000 lei / ~1.200 lei pe lună | their price pages |
 | Perfect Pixel / A.Web Studio | Mentenanță | 100–200 lei/lună / 199–299 lei/lună | their price pages |
 
-**Reading:** the market splits into template sites (150–600 €) and custom agency work (1.000–3.000 €). AI assistants cite pages that publish a number. Dragoș sells custom work with SEO, structured data and AI readiness included, so the honest place is the middle-upper band, with clear reasons.
+**Reading:** the market splits into template sites (150–600 €) and custom agency work (1.000–3.000 €). AI assistants cite pages that publish a number. Dragoș sells custom work with SEO, structured data and AI readiness included. Decided 7 Dec 2026: position in the **lower-middle** band, above template sites and below agencies, to win the first clients and reviews while the site builds authority.
 
-## 2. Proposed ranges (Dragoș to edit)
-Euro, excluding VAT, one-off unless "/lună". **Each line is a suggestion to replace with your own number.**
+## 2. Proposed ranges (lower-middle, Dragoș to confirm)
+Euro, excluding VAT, one-off unless "/lună". Revised 7 Dec 2026 to the lower-middle of the market.
 
-| Service | Proposed range | Why this level | Your number |
+| Service | Range | Where it sits | Your number |
 |---|---|---|---|
-| Site de prezentare (5–8 pagini) | 900–1.800 € | Market average ~1.000 €; custom code, SEO and structured data included | |
-| Site pentru clinică sau cabinet de avocatură | 1.200–2.500 € | Pages per specialty or practice area, team profiles, booking or consultation form, local SEO | |
-| Redesign cu migrare sigură (redirecționări 301) | 900–2.000 € | Like a new site plus a URL inventory and redirect plan | |
-| Magazin online (Shopify) | 1.500–3.500 € | Market starts at ~1.000–1.300 €; payments, invoicing, couriers, legal pages | |
-| Optimizare GEO (implementarea auditului, o dată) | 400–900 € | Structured data, citable content, profiles, AI access | |
-| SEO și vizibilitate în AI (lunar) | 300–700 €/lună | Local services: market 300–500 € in smaller cities, 600–1.500 € in București | |
-| Mentenanță site | 30–90 €/lună | Market 100–300 lei/lună; yours adds a monthly Google and AI check | |
-| Limbă suplimentară | +300–600 € / limbă | Own copy and SEO per language, not machine translation | |
+| Site de prezentare (5–8 pagini) | 600–1.200 € | Below the ~1.000 € agency average at the low end; above template sites (150–600 €) | |
+| Site pentru clinică sau cabinet de avocatură | 800–1.600 € | Above Dianys (from 590 €) and LansareSite (from 250 €), which start with basic packages; includes pages per specialty or practice area and local SEO | |
+| Redesign cu migrare sigură (redirecționări 301) | 600–1.300 € | Like a new site, plus the URL inventory and redirect plan | |
+| Magazin online (Shopify) | 1.000–2.200 € | Around the market start (Flade 1.290 €, adsem ~1.000 €) | |
+| Optimizare GEO (implementarea auditului, o dată) | 250–600 € | No clear market yet; priced like a short project | |
+| SEO și vizibilitate în AI (lunar) | 200–450 €/lună | Below the 300–500 € local-services band; the 100–300 € packages competitors warn about sit under it | |
+| Mentenanță site | 20–60 €/lună | Market 100–300 lei/lună (≈ 20–60 €) | |
+| Limbă suplimentară | +200–400 € / limbă | Own copy and SEO per language | |
 | Audit de vizibilitate AI | gratuit | Unchanged | gratuit |
 
 ## 3. Decide before publishing
