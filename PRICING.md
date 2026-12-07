@@ -46,7 +46,34 @@ Euro, excluding VAT, one-off unless "/lună". Revised 7 Dec 2026 to the lower-mi
 - [ ] **What is always included and what is extra** (copywriting, photos, hosting, domain), so the calculator and the articles say the same thing.
 - [ ] **Then:** update `content-state/BRAND.md` (it bans „preț”, „lei”, „euro”), `KEYWORD_PLAN.md` rule 4 and the article rules, unblock articles #18 and #19, and add the ranges to the service pages and FAQs.
 
-## 4. Website cost calculator (to build after §2 is final)
+## 4. The price algorithm (built 7 Dec 2026, in `lib/pricing.ts`)
+One file holds every number; the calculator, the price tables on `/calculator-cost-site/` and (once approved) the service pages and articles read from it. `tests/pricing.test.ts` checks that typical projects stay inside the ranges in §2.
+
+**Price = base package + Σ (extra pages × their type's price) + copy + languages + features + type extras (+20% if rush).** Monthly services are a separate total. Euro, excluding VAT.
+
+| Part | Rule | Draft number |
+|---|---|---|
+| Base package, 5 pages included | Prezentare / Clinică / Cabinet de avocatură / Magazin / Redesign | 600 / 800 / 800 / 1.000 / 450 + 150 migrare |
+| Extra page, by type (linear) | Simplă / Serviciu sau specialitate / Profil persoană / Articol / Studiu de caz / Pagină de campanie | 40 / 70 / 30 / 50 / 60 / 120 € |
+| Copywriting by Dragoș | per page, all pages | 30 € |
+| Extra language | fixed + per page | 150 € + 25 €/pagină |
+| Redesign | each old URL mapped and redirected | 3 € |
+| Shop | each 50 products beyond the first 50 | 40 € |
+| Features | Programări / Formular avansat / Blog / SEO local (inclus la clinici și avocați) / Galerie / Newsletter / WhatsApp / Pagini legale (incluse la magazin) | 120 / 80 / 150 / 100 / 80 / 60 / 30 / 60 € |
+| Rush (under 2 weeks) | on the one-off total | +20% |
+| Maintenance | Bază / Standard / Plus | 20 / 40 / 60 €/lună |
+| SEO and AI | Local / Standard / Extins | 200 / 320 / 450 €/lună |
+
+Examples: an 8-page brochure site with copy and legal pages = 600 + 3×70 + 8×30 + 60 = **1.110 €**. A clinic with 3 specialties, 2 doctors, copy, legal pages and online booking = 800 + 210 + 60 + 300 + 60 + 120 = **1.550 €**.
+
+## 5. Website cost calculator (built, not live)
+`/calculator-cost-site/` and `/en/website-cost-calculator/` (components/PriceEstimator.tsx, components/pages/CalculatorPage.tsx). Not linked from the menu and not deployed until §3 is done.
+- **Quick estimate:** type of site, total pages, who writes the copy, languages. Extra pages count as service pages.
+- **Detailed estimate:** page counts per type, copy, languages, features, old URLs (redesign), products (shop), rush, monthly maintenance and SEO.
+- **Result:** the total, every line that makes it up (quantity × unit price), the monthly total apart, "fără TVA", buttons to ask for the offer or the free audit, and "copy the estimate" for the message. On a phone the total stays pinned at the bottom.
+- **For search and AI:** the full price list is plain HTML on the page, with a 6-question FAQ, WebApplication and breadcrumb structured data, and a Markdown copy.
+
+## 6. Original plan for the calculator
 A page `/calculator-cost-site/` (+ `/en/website-cost-calculator/`), static, no data sent anywhere, that returns a range, not a quote.
 
 | Input | Options | Effect |

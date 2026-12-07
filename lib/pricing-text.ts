@@ -1,0 +1,78 @@
+import { INCLUDED_PAGES, type Care, type Feature, type PageType, type Seo, type SiteType } from "./pricing";
+
+/** Labels for the estimator, in both languages. Prices come only from lib/pricing.ts. */
+export const pricingText = {
+  ro: {
+    simple: "Estimare rapidă", advanced: "Estimare detaliată",
+    type: "Ce tip de site vrei?",
+    types: { presentation: "Site de prezentare", clinic: "Site pentru clinică", lawFirm: "Site pentru cabinet de avocatură", shop: "Magazin online", redesign: "Redesign" } satisfies Record<SiteType, string>,
+    totalPages: "Câte pagini, în total?", copyQ: "Cine scrie textele?", copyMe: "Le scriu eu, Dragoș", copyYou: "Le aduci tu",
+    languages: "Câte limbi?", languageN: (n: number) => (n === 1 ? "1 limbă (română)" : `${n} limbi`),
+    pagesQ: `Pagini în plus față de cele ${INCLUDED_PAGES} incluse`,
+    pageTypes: {
+      standard: ["Pagină simplă", "despre, echipă pe scurt, întrebări frecvente"],
+      service: ["Pagină de serviciu", "un serviciu, o specialitate sau un domeniu de practică, cu SEO pe căutarea lui"],
+      profile: ["Profil de persoană", "un medic, un avocat, un membru al echipei"],
+      article: ["Articol", "un articol de blog, scris și optimizat"],
+      case: ["Studiu de caz", "o lucrare din portofoliu, cu înainte și după"],
+      landing: ["Pagină de campanie", "design dedicat pentru reclame sau o ofertă"],
+    } satisfies Record<PageType, [string, string]>,
+    featuresQ: "Funcții",
+    features: {
+      booking: "Programări online", advancedForm: "Formular avansat (pași, fișiere)", blog: "Secțiune de articole (blog)", localSeo: "SEO local și profil Google",
+      gallery: "Galerie sau portofoliu cu filtre", newsletter: "Abonare la newsletter", whatsapp: "Buton WhatsApp", legal: "Pagini legale (confidențialitate, cookie-uri, termeni)",
+    } satisfies Record<Feature, string>,
+    included: "inclus",
+    existingUrls: "Câte pagini are site-ul actual?", products: "Câte produse?",
+    rush: "Livrare urgentă (sub 2 săptămâni)",
+    afterQ: "După lansare (lunar)",
+    care: { none: "Fără mentenanță", basic: "Mentenanță de bază", standard: "Mentenanță cu verificare lunară Google și AI", plus: "Mentenanță cu o oră de modificări pe lună" } satisfies Record<Care, string>,
+    seo: { none: "Fără SEO lunar", local: "SEO și AI local", standard: "SEO și AI standard", extended: "SEO și AI extins" } satisfies Record<Seo, string>,
+    result: "Estimarea ta", oneOff: "O singură dată", monthly: "Lunar", perMonth: "/lună", noVat: "Prețuri în euro, fără TVA. Estimarea nu este o ofertă: o confirm după o discuție scurtă.",
+    breakdown: "Din ce se compune", unit: "×",
+    lines: {
+      base: (t: string) => `Pachet de bază: ${t} (${INCLUDED_PAGES} pagini incluse)`,
+      copy: "Texte scrise de mine, pe pagină", languages: "Limbă suplimentară (traducere adaptată și SEO)", migration: "Plan de migrare și redirecționări 301",
+      migrationUrls: "Adrese vechi mapate și redirecționate", products: "Produse importate, la fiecare 50 peste primele 50", rush: "Livrare urgentă (+20%)",
+    },
+    cta: "Cere oferta exactă", audit: "Începe cu auditul gratuit", copied: "Copiat", copyEstimate: "Copiază estimarea",
+    toAdvanced: "Vrei să alegi tipurile de pagini și funcțiile? Treci la estimarea detaliată.",
+  },
+  en: {
+    simple: "Quick estimate", advanced: "Detailed estimate",
+    type: "What kind of website?",
+    types: { presentation: "Brochure website", clinic: "Clinic website", lawFirm: "Law firm website", shop: "Online shop", redesign: "Redesign" } satisfies Record<SiteType, string>,
+    totalPages: "How many pages in total?", copyQ: "Who writes the copy?", copyMe: "I do (Dragoș)", copyYou: "You provide it",
+    languages: "How many languages?", languageN: (n: number) => (n === 1 ? "1 language" : `${n} languages`),
+    pagesQ: `Pages on top of the ${INCLUDED_PAGES} included`,
+    pageTypes: {
+      standard: ["Simple page", "about, short team page, FAQ"],
+      service: ["Service page", "one service, specialty or practice area, with SEO for its search"],
+      profile: ["Person profile", "a doctor, a lawyer, a team member"],
+      article: ["Article", "a blog article, written and optimised"],
+      case: ["Case study", "one portfolio project, with before and after"],
+      landing: ["Campaign page", "dedicated design for ads or an offer"],
+    } satisfies Record<PageType, [string, string]>,
+    featuresQ: "Features",
+    features: {
+      booking: "Online booking", advancedForm: "Advanced form (steps, file upload)", blog: "Articles section (blog)", localSeo: "Local SEO and Google profile",
+      gallery: "Gallery or filterable portfolio", newsletter: "Newsletter sign-up", whatsapp: "WhatsApp button", legal: "Legal pages (privacy, cookies, terms)",
+    } satisfies Record<Feature, string>,
+    included: "included",
+    existingUrls: "How many pages does the current site have?", products: "How many products?",
+    rush: "Rush delivery (under 2 weeks)",
+    afterQ: "After launch (monthly)",
+    care: { none: "No maintenance", basic: "Basic maintenance", standard: "Maintenance with a monthly Google and AI check", plus: "Maintenance with one hour of edits a month" } satisfies Record<Care, string>,
+    seo: { none: "No monthly SEO", local: "Local SEO and AI", standard: "Standard SEO and AI", extended: "Extended SEO and AI" } satisfies Record<Seo, string>,
+    result: "Your estimate", oneOff: "One-off", monthly: "Monthly", perMonth: "/month", noVat: "Prices in euro, excluding VAT. An estimate, not an offer: I confirm it after a short call.",
+    breakdown: "What it is made of", unit: "×",
+    lines: {
+      base: (t: string) => `Base package: ${t} (${INCLUDED_PAGES} pages included)`,
+      copy: "Copy written by me, per page", languages: "Extra language (adapted translation and SEO)", migration: "Migration plan and 301 redirects",
+      migrationUrls: "Old addresses mapped and redirected", products: "Products imported, per 50 beyond the first 50", rush: "Rush delivery (+20%)",
+    },
+    cta: "Ask for the exact offer", audit: "Start with the free audit", copied: "Copied", copyEstimate: "Copy the estimate",
+    toAdvanced: "Want to choose page types and features? Switch to the detailed estimate.",
+  },
+};
+
