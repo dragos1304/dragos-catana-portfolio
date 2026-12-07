@@ -67,7 +67,7 @@ One file holds every number; the calculator, the price tables on `/calculator-co
 Examples: an 8-page brochure site with copy and legal pages = 600 + 3×70 + 8×30 + 60 = **1.110 €**. A clinic with 3 specialties, 2 doctors, copy, legal pages and online booking = 800 + 210 + 60 + 300 + 60 + 120 = **1.550 €**.
 
 ## 5. Website cost calculator (built, not live)
-`/calculator-cost-site/` and `/en/website-cost-calculator/` (components/PriceEstimator.tsx, components/pages/CalculatorPage.tsx). Not linked from the menu and not deployed until §3 is done.
+`/calculator-cost-site/` and `/en/website-cost-calculator/` (components/PriceEstimator.tsx, components/pages/CalculatorPage.tsx). **Kept out of the build** until §3 is done: the route folders start with "_" and `UNPUBLISHED` in `lib/site-map.ts` keeps the page out of the sitemap and llms.txt, so the weekday article deploys can't publish draft prices. To publish: rename the two folders without "_", remove "calculator" from `UNPUBLISHED`, link it from the services pages, build, deploy.
 - **Quick estimate:** type of site, total pages, who writes the copy, languages. Extra pages count as service pages.
 - **Detailed estimate:** page counts per type, copy, languages, features, old URLs (redesign), products (shop), rush, monthly maintenance and SEO.
 - **Result:** the total, every line that makes it up (quantity × unit price), the monthly total apart, "fără TVA", buttons to ask for the offer or the free audit, and "copy the estimate" for the message. On a phone the total stays pinned at the bottom.
