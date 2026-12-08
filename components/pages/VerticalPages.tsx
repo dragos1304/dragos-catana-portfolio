@@ -127,7 +127,7 @@ const verticals: Record<Vertical, Record<Lang, Copy>> = {
         { q: "Cât costă?", a: "Depinde de numărul de pagini și de funcționalități. Primești o ofertă clară după o discuție scurtă. Auditul inițial este gratuit." },
       ],
       ctaTitle: "Vrei să vezi cum apare cabinetul tău acum în Google și în AI?",
-      guides: ["google-business-profile-ghid", "ce-este-seo", "ce-este-geo-optimizare-pentru-motoare-ai", "schema-markup-pentru-clinici-si-cabinete"],
+      guides: ["avocat-chatgpt-google-ai", "google-business-profile-ghid", "ce-este-seo", "schema-markup-pentru-clinici-si-cabinete"],
     },
     en: {
       meta: { title: "Websites for law firms and lawyers in Romania", description: "Websites for law firms: practice-area pages, lawyer profiles, useful articles and discreet contact, built to be found on Google and cited by AI. Get a quote." },
