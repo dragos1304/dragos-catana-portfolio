@@ -60,7 +60,7 @@ Follow the voice in the root `BRAND.md` §6: personal, plain, honest, calm and s
 - Free manual audit of how a business shows up on Google and in AI assistants, delivered within 24 hours: https://dragoscatana.com/audit-gratuit-vizibilitate-ai/
 - Measured proof (the only numbers that may be quoted): the Cheesy Media redesign, Lighthouse performance 82 → 100, accessibility 96 → 100, sitemap 0 → 11 pages, measured 18 Nov 2026 (https://dragoscatana.com/lucrari/cheesy-media/).
 - Professor quote (Dan C. Lungescu, PhD, UBB) exists but stays on the About page; don't use it in articles.
-- No client reviews or testimonials exist yet: never invent or imply any. Never publish prices.
+- No client reviews or testimonials exist yet: never invent or imply any. Prices: only the approved ones from `lib/pricing.ts` (since 8 Dec 2026), in euro, „fără TVA”; competitor prices only with source and date.
 - Mention Dragoș at most once in the body (usually the closing paragraph, pointing to the free audit). Treat the services as one honest option, never as the only answer.
 
 ## Source material (inject when relevant)
