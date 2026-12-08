@@ -7,6 +7,7 @@ import { Guides } from "@/components/Guides";
 import { Cards, linkCls, ServiceHead, ui } from "@/components/pages/ServicePages";
 import { site } from "@/lib/site-config";
 import { href, type Lang } from "@/lib/site-map";
+import { formatEur as eur, PRICES } from "@/lib/pricing";
 
 /**
  * The GEO optimisation page: owns the commercial query „optimizare GEO” (KEYWORD_PLAN.md §2).
@@ -61,7 +62,7 @@ const geo = {
       { q: "Poți garanta că ChatGPT îmi va recomanda afacerea?", a: "Nu, și nimeni serios nu poate. Răspunsurile AI variază de la un om la altul. Pot măsura unde ești, schimba ce influențează recomandările și arăta lunar ce s-a schimbat." },
       { q: "Am nevoie de optimizare GEO dacă fac deja SEO?", a: "O bună parte se suprapune. Ce adaugă GEO: răspunsuri clare la întrebările clienților, aceleași date despre firmă în toate sursele, acces pentru roboții AI și testarea periodică a răspunsurilor AI, pe care un SEO clasic de obicei nu o face." },
       { q: "Funcționează și pentru AI Overviews și AI Mode din Google?", a: "Da. Google spune că pentru răspunsurile AI din căutare se aplică aceleași bune practici SEO: pagini indexabile, conținut util și date corecte. Pe lângă asta, urmăresc dacă paginile tale apar printre sursele citate." },
-      { q: "Cât costă optimizarea GEO?", a: "Nu afișez prețuri fixe, pentru că depinde de cât de pregătit este site-ul și de câte surse trebuie corectate. Începi cu auditul gratuit, apoi primești o ofertă clară." },
+      { q: "Cât costă optimizarea GEO?", a: `Implementarea, o singură dată, costă între ${eur(PRICES.geo.from, "ro")} și ${eur(PRICES.geo.to, "ro")}, fără TVA, după cât de pregătit este site-ul și câte surse trebuie corectate. Lucrul lunar (SEO și vizibilitate în AI) pornește de la ${eur(PRICES.monthly.seo.local, "ro")} pe lună. Începi cu auditul gratuit.` },
     ],
   },
   en: {
@@ -109,7 +110,7 @@ const geo = {
       { q: "Can you guarantee ChatGPT will recommend my business?", a: "No, and nobody serious can. AI answers vary from person to person. I can measure where you are, change what influences recommendations and show each month what changed." },
       { q: "Do I need GEO if I already do SEO?", a: "Much of it overlaps. What GEO adds: clear answers to clients' questions, the same business details in every source, access for AI crawlers and regular testing of AI answers, which classic SEO usually doesn't do." },
       { q: "Does it work for Google's AI Overviews and AI Mode?", a: "Yes. Google says the same SEO best practices apply to its AI search features: indexable pages, helpful content and accurate information. On top of that, I check whether your pages appear among the cited sources." },
-      { q: "How much does GEO optimization cost?", a: "I don't publish fixed prices, because it depends on how ready your site is and how many sources need fixing. You start with the free audit, then get a clear offer." },
+      { q: "How much does GEO optimization cost?", a: `A one-off implementation costs ${eur(PRICES.geo.from, "en")} to ${eur(PRICES.geo.to, "en")} excluding VAT, depending on how ready your site is and how many sources need fixing. Monthly work (SEO and AI visibility) starts at ${eur(PRICES.monthly.seo.local, "en")} a month. You start with the free audit.` },
     ],
   },
 };

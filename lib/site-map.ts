@@ -44,7 +44,7 @@ export type PageKey = keyof typeof PAGES;
  * so Next skips them. The calculator waits for approved prices (PRICING.md §3): to publish it, rename
  * app/(ro)/_calculator-cost-site and app/(en)/en/_website-cost-calculator without the "_" and remove it here.
  */
-export const UNPUBLISHED: ReadonlySet<PageKey> = new Set<PageKey>(["calculator"]);
+export const UNPUBLISHED: ReadonlySet<PageKey> = new Set<PageKey>([]);
 const page = (k: PageKey): Page => PAGES[k];
 
 /** The page's path in a language; Romanian-only pages fall back to their Romanian path. */

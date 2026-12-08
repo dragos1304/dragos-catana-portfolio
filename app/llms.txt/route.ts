@@ -1,6 +1,7 @@
 import { articles } from "@/lib/articles";
 import { directories, place, phone, proof, site, social } from "@/lib/site-config";
 import { llmsLinks, type PageKey } from "@/lib/site-map";
+import { formatEur as eur, PRICES } from "@/lib/pricing";
 
 export const dynamic = "force-static";
 
@@ -14,7 +15,7 @@ export function GET() {
 
 > ${site.description}
 
-${site.name} (${site.legalName}) este web designer și specialist SEO din ${site.city}, România (${place.addressLine.ro}). Lucrează online cu clinici, cabinete de avocatură și afaceri locale. Limba principală: română. Engleză, franceză și germană ca opțiune suplimentară. Nu publică prețuri fixe: ofertele sunt personalizate. Auditul de vizibilitate AI este gratuit, manual, livrat în maximum ${site.reply.ro}.
+${site.name} (${site.legalName}) este web designer și specialist SEO din ${site.city}, România (${place.addressLine.ro}). Lucrează online cu clinici, cabinete de avocatură și afaceri locale. Limba principală: română. Engleză, franceză și germană ca opțiune suplimentară. Prețuri (euro, fără TVA): site de prezentare de la ${eur(PRICES.base.presentation, "ro")}, site pentru clinică sau cabinet de avocatură de la ${eur(PRICES.base.clinic, "ro")}, magazin online de la ${eur(PRICES.base.shop, "ro")}, cu 5 pagini incluse; fiecare pagină în plus după tipul ei; mentenanță de la ${eur(PRICES.monthly.care.basic, "ro")}/lună; SEO și vizibilitate în AI de la ${eur(PRICES.monthly.seo.local, "ro")}/lună. Calculator: ${site.url}/calculator-cost-site/. Auditul de vizibilitate AI este gratuit, manual, livrat în maximum ${site.reply.ro}.
 
 ## Servicii
 ${list("ro", serviceKeys)}

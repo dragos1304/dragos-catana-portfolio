@@ -7,6 +7,8 @@ import { pricingText } from "@/lib/pricing-text";
 import { abs, breadcrumb } from "@/lib/schema";
 import { careLevels, features, formatEur, INCLUDED_PAGES, pageTypes, PRICES, seoLevels, siteTypes } from "@/lib/pricing";
 import { site } from "@/lib/site-config";
+import { getArticle } from "@/lib/articles";
+import Link from "next/link";
 import { href, pageName, type Lang } from "@/lib/site-map";
 
 /**
@@ -20,6 +22,16 @@ const copy = {
     eyebrow: "Calculator cost site",
     h1: "Cât costă un site? Calculează în 30 de secunde.",
     lead: `Fiecare site pornește de la un pachet de bază cu ${INCLUDED_PAGES} pagini. Fiecare pagină în plus costă după tipul ei, iar restul (texte, limbi, funcții) se adaugă separat. Vezi exact din ce se compune prețul.`,
+    statsH2: "Pe scurt: cât costă un site în România",
+    stats: [
+      ["~1.000 €", "media pentru un site de prezentare la agențiile din România", "adsem.ro, iulie 2026", "https://adsem.ro/creare-site-web-pret/"],
+      ["2.000–4.000 lei", "bugetul obișnuit al unei firme mici pentru un site de 4–6 pagini", "Netreach, 2026", "https://netreach.ro/blog/cat-costa-site-prezentare-2026/"],
+      ["300–500 €/lună", "SEO pentru servicii locale într-un oraș mai mic decât Bucureștiul", "Carpathian Marketing, 2026", "https://www.carpathian-marketing-agency.ro/insights/cat-costa-seo-romania"],
+      ["100–300 lei/lună", "mentenanța unui site, la prețurile publicate de agenții", "Perfect Pixel, A.Web Studio", "https://perfect-pixel.ro/blog/mentenanta-web/pret-mentenanta-site-wordpress/"],
+    ] as [string, string, string, string][],
+    statsNote: "Diferențele mari vin din ce intră în preț: un șablon completat de tine sau un site făcut de la zero, cu texte, SEO și date structurate. La mine vezi fiecare cost separat, mai sus.",
+    guideText: "Vrei explicația pe larg, cu exemple și cu ce să compari între oferte?",
+    guideLink: "Citește ghidul: cât costă un site în 2026",
     howH2: "Cum calculez prețul",
     how: [
       `Pachetul de bază include design, construcție, adaptare pentru telefon, SEO tehnic, date structurate, analiză cu acord pentru cookie-uri, formular de contact, predare și primele ${INCLUDED_PAGES} pagini.`,
@@ -53,6 +65,16 @@ const copy = {
     eyebrow: "Website cost calculator",
     h1: "What does a website cost? Find out in 30 seconds.",
     lead: `Every site starts from a base package with ${INCLUDED_PAGES} pages. Each extra page is priced by its type, and the rest (copy, languages, features) is added separately. You see exactly what makes up the price.`,
+    statsH2: "In short: what a website costs in Romania",
+    stats: [
+      ["~€1,000", "the average for a brochure website at Romanian agencies", "adsem.ro, July 2026", "https://adsem.ro/creare-site-web-pret/"],
+      ["2,000–4,000 lei", "the usual budget of a small business for a 4–6 page site (about €400–800)", "Netreach, 2026", "https://netreach.ro/blog/cat-costa-site-prezentare-2026/"],
+      ["€300–500/month", "SEO for local services in a city smaller than Bucharest", "Carpathian Marketing, 2026", "https://www.carpathian-marketing-agency.ro/insights/cat-costa-seo-romania"],
+      ["100–300 lei/month", "website maintenance at agencies' published prices (about €20–60)", "Perfect Pixel, A.Web Studio", "https://perfect-pixel.ro/blog/mentenanta-web/pret-mentenanta-site-wordpress/"],
+    ] as [string, string, string, string][],
+    statsNote: "The big differences come from what the price includes: a template you fill in yourself, or a site built from scratch with copy, SEO and structured data. With me you see every cost separately, above.",
+    guideText: "Want the full explanation, with examples and what to compare between offers?",
+    guideLink: "Read the guide: what a website costs in 2026 (in Romanian)",
     howH2: "How I calculate the price",
     how: [
       `The base package includes design, build, mobile layout, technical SEO, structured data, analytics with cookie consent, a contact form, handover and the first ${INCLUDED_PAGES} pages.`,
@@ -85,6 +107,9 @@ const copy = {
 
 export const calculatorMetadata = (lang: Lang): Metadata => pageMeta("calculator", lang, copy[lang].meta);
 
+/** Slug the article writer uses for the pricing guide. */
+export const PRICING_GUIDE_SLUG = "cat-costa-un-site";
+
 const th = "py-3 pr-4 text-sm font-semibold uppercase tracking-wider text-muted";
 function PriceTable({ title, cols, rows }: { title: string; cols: string[]; rows: (string | number)[][] }) {
   return (
@@ -110,6 +135,8 @@ export function CalculatorPage({ lang }: { lang: Lang }) {
   const c = copy[lang];
   const t = pricingText[lang];
   const per = lang === "ro" ? "/lună" : "/month";
+  /** The pricing guide, linked once the article writer has published it (KEYWORD_PLAN.md queue #20). */
+  const guide = getArticle(PRICING_GUIDE_SLUG);
   const crumbs = [{ name: pageName("home", lang), path: href("home", lang) }, { name: pageName("calculator", lang), path: href("calculator", lang) }];
   return (
     <>
@@ -130,7 +157,22 @@ export function CalculatorPage({ lang }: { lang: Lang }) {
         <PriceEstimator lang={lang} />
       </Section>
 
-      <Section id="cum-calculez-pretul">
+      <Section id="pe-scurt">
+        <H2>{c.statsH2}</H2>
+        <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {c.stats.map(([n, what, src, url]) => (
+            <div key={n} className="rounded-md border border-line bg-white p-5">
+              <dt className="font-serif text-3xl font-extrabold leading-none">{n}</dt>
+              <dd className="mt-2 text-[15px] leading-snug text-muted">{what}</dd>
+              <dd className="mt-3 text-xs"><a className="text-muted underline underline-offset-2" href={url} target="_blank" rel="noopener">{src}</a></dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 max-w-3xl text-muted">{c.statsNote}</p>
+        {guide && <p className="mt-4 max-w-3xl text-muted">{c.guideText} <Link className="font-semibold text-orange-ink underline underline-offset-4" href={`/articole/${guide.slug}/`}>{c.guideLink}</Link>.</p>}
+      </Section>
+
+      <Section id="cum-calculez-pretul" tint>
         <H2>{c.howH2}</H2>
         <ol className="mt-6 max-w-3xl list-decimal space-y-3 pl-5 text-lg leading-relaxed text-muted">
           {c.how.map((h) => <li key={h}>{h}</li>)}
@@ -146,7 +188,7 @@ export function CalculatorPage({ lang }: { lang: Lang }) {
         <p className="mt-8 max-w-3xl text-muted">{c.note}</p>
       </Section>
 
-      <Section id="intrebari" tint><FAQ items={c.faq} lang={lang} /></Section>
+      <Section id="intrebari"><FAQ items={c.faq} lang={lang} /></Section>
       <CtaBand lang={lang} />
     </>
   );

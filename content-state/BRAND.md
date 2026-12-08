@@ -39,9 +39,7 @@ voice_hard_rules:
     - "de ultimă generație"
     - "soluții integrate"
     - "ieftin"
-    - "preț"                # never publish prices or price ranges
-    - "lei"
-    - "euro"
+    # Prices allowed since 8 Dec 2026, but only the approved ones in lib/pricing.ts (see PRICING.md); never invent others.
   em_dashes: false
   emojis_in_headings: false
 

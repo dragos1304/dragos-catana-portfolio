@@ -11,6 +11,7 @@ import { Journey, JourneyEnds } from "@/components/Journey";
 import { brand, proof, site } from "@/lib/site-config";
 import { href, services, type Lang } from "@/lib/site-map";
 import { aiQuestions } from "@/lib/faqs";
+import { formatEur as eur, PRICES } from "@/lib/pricing";
 
 /** The home page, once, in either language. Route files only pick the language. */
 
@@ -153,7 +154,7 @@ const copy: Record<Lang, Copy> = {
     faq: [
       { q: "Ce înseamnă să fii „recomandat de AI”?", a: "Mulți clienți întreabă acum ChatGPT, Gemini sau Perplexity „ce avocat bun sau ce clinică bună îmi recomanzi în orașul meu?”. Asistentul alege dintre sursele pe care le înțelege și în care are încredere. Optimizarea pentru AI (GEO) înseamnă să-ți faci site-ul și prezența online clare, consecvente și ușor de citat." },
       { q: "Poți garanta locul 1 în Google sau în ChatGPT?", a: "Nu, și nimeni nu poate. Rezultatele variază, iar modelele se actualizează în ritmul lor. Promit un proces măsurabil: testez întrebările reale ale clienților tăi înainte și după, iar tu vezi exact ce s-a schimbat." },
-      { q: "Cât costă un site sau optimizarea SEO?", a: "Depinde de proiect, așa că nu afișez prețuri fixe. Auditul inițial este gratuit. Pentru un site nou, un redesign sau o colaborare lunară de SEO, îți trimit o ofertă clară după o discuție scurtă." },
+      { q: "Cât costă un site sau optimizarea SEO?", a: `Un site de prezentare pornește de la ${eur(PRICES.base.presentation, "ro")}, un site pentru clinică sau cabinet de avocatură de la ${eur(PRICES.base.clinic, "ro")}, iar SEO-ul lunar de la ${eur(PRICES.monthly.seo.local, "ro")} pe lună, fără TVA. Auditul inițial este gratuit, iar în calculatorul de cost vezi suma exactă pentru ce îți trebuie.` },
       { q: "Lucrezi doar în Cluj-Napoca?", a: "Locuiesc în Cluj-Napoca, dar lucrez online cu antreprenori din toată România. Pot livra site-ul și în engleză, franceză sau germană, ca opțiune suplimentară." },
       { q: "Cu cine vorbesc, de fapt?", a: `Cu mine, Dragoș. Nu sunt o agenție: eu fac auditul, eu construiesc site-ul și tot eu îți răspund la mesaje, în maximum ${site.reply.ro}.` },
     ],
@@ -240,7 +241,7 @@ const copy: Record<Lang, Copy> = {
     faq: [
       { q: "What does it mean to be “recommended by AI”?", a: "Many clients now ask ChatGPT, Gemini or Perplexity “who is a good lawyer or clinic in my city?”. The assistant picks from sources it understands and trusts. Optimising for AI (GEO) means your website and your presence online are clear, consistent and easy to quote." },
       { q: "Can you guarantee first place on Google or in ChatGPT?", a: "No, and nobody can. Results vary and the models update on their own schedule. What I promise is a measurable process: I test your clients' real questions before and after, and you see exactly what changed." },
-      { q: "How much does a website or SEO cost?", a: "It depends on the project, so I don't publish fixed prices. The first audit is free. For a new website, a redesign or monthly SEO, you get a clear offer after a short call." },
+      { q: "How much does a website or SEO cost?", a: `A brochure site starts at ${eur(PRICES.base.presentation, "en")}, a clinic or law firm site at ${eur(PRICES.base.clinic, "en")} and monthly SEO at ${eur(PRICES.monthly.seo.local, "en")} a month, excluding VAT. The first audit is free, and the cost calculator shows the exact sum for what you need.` },
       { q: "Do you work in English?", a: "Yes. I build sites in Romanian and English, and French or German as an add-on. Each language gets its own content and SEO, not just a machine translation. I work online with businesses across Romania." },
       { q: "Who will I actually talk to?", a: `Me, Dragoș. I'm not an agency: I do the audit, I build the website and I'm the one who replies to your messages, within ${site.reply.en}.` },
     ],

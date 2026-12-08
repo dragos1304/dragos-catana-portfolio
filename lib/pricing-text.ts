@@ -20,7 +20,7 @@ export const pricingText = {
     featuresQ: "Funcții",
     features: {
       booking: "Programări online", advancedForm: "Formular avansat (pași, fișiere)", blog: "Secțiune de articole (blog)", localSeo: "SEO local și profil Google",
-      gallery: "Galerie sau portofoliu cu filtre", newsletter: "Abonare la newsletter", whatsapp: "Buton WhatsApp", legal: "Pagini legale (confidențialitate, cookie-uri, termeni)",
+      gallery: "Galerie sau portofoliu cu filtre", newsletter: "Abonare la newsletter", whatsapp: "Buton WhatsApp", legal: "Pagini legale (confidențialitate, cookie-uri, termeni)", photos: "Fotografii profesionale (ședință foto de o jumătate de zi, fotografii editate)",
     } satisfies Record<Feature, string>,
     included: "inclus",
     existingUrls: "Câte pagini are site-ul actual?", products: "Câte produse?",
@@ -56,7 +56,7 @@ export const pricingText = {
     featuresQ: "Features",
     features: {
       booking: "Online booking", advancedForm: "Advanced form (steps, file upload)", blog: "Articles section (blog)", localSeo: "Local SEO and Google profile",
-      gallery: "Gallery or filterable portfolio", newsletter: "Newsletter sign-up", whatsapp: "WhatsApp button", legal: "Legal pages (privacy, cookies, terms)",
+      gallery: "Gallery or filterable portfolio", newsletter: "Newsletter sign-up", whatsapp: "WhatsApp button", legal: "Legal pages (privacy, cookies, terms)", photos: "Professional photos (half-day photo session, edited photos)",
     } satisfies Record<Feature, string>,
     included: "included",
     existingUrls: "How many pages does the current site have?", products: "How many products?",

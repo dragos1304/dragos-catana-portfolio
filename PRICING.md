@@ -1,6 +1,6 @@
 # Pricing: draft for Dragoș to refine (7 Dec 2026)
 
-**Status: DRAFT. Nothing here is on the site.** Decided 7 Dec 2026: the site will show price ranges, based on the market but set by Dragoș. Until he approves the numbers in §2, articles and pages keep the old rule (no prices), and the cost articles (KEYWORD_PLAN.md #18, #19) wait.
+**Status: APPROVED 8 Dec 2026** (Dragoș: "upload the calculator", with professional photos added). The live prices are the ones in `lib/pricing.ts` (§4); euro, excluding VAT. §2 keeps the ranges they were calibrated against. Open: VAT and invoicing once the business is registered.
 
 ## 1. What competitors publish (checked 7 Dec 2026)
 Prices as each site shows them; "de la" = starting price. Most prices exclude VAT.
@@ -59,7 +59,8 @@ One file holds every number; the calculator, the price tables on `/calculator-co
 | Extra language | fixed + per page | 150 € + 25 €/pagină |
 | Redesign | each old URL mapped and redirected | 3 € |
 | Shop | each 50 products beyond the first 50 | 40 € |
-| Features | Programări / Formular avansat / Blog / SEO local (inclus la clinici și avocați) / Galerie / Newsletter / WhatsApp / Pagini legale (incluse la magazin) | 120 / 80 / 150 / 100 / 80 / 60 / 30 / 60 € |
+| Features | Programări / Formular avansat / Blog / SEO local (inclus la clinici și avocați) / Galerie / Newsletter / WhatsApp / Pagini legale (incluse la magazin) / Fotografii profesionale (ședință de o jumătate de zi, fotografii editate) | 120 / 80 / 150 / 100 / 80 / 60 / 30 / 60 / 250 € |
+| Optimizare GEO (site existent, o dată) | range | 250–600 € |
 | Rush (under 2 weeks) | on the one-off total | +20% |
 | Maintenance | Bază / Standard / Plus | 20 / 40 / 60 €/lună |
 | SEO and AI | Local / Standard / Extins | 200 / 320 / 450 €/lună |

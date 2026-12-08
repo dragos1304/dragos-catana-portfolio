@@ -7,6 +7,7 @@
  */
 import { phone, proof, site } from "./site-config";
 import type { Lang } from "./site-map";
+import { formatEur as eur, PRICES } from "./pricing";
 
 export type Faq = { q: string; a: string };
 type Bilingual = Record<Lang, Faq[]>;
@@ -23,7 +24,7 @@ export const faqs = {
     ro: [
       { q: "Ce servicii oferă Dragoș Catană?", a: "Creare de website, redesign, SEO și vizibilitate în asistenții AI (GEO) și mentenanță site, pentru clinici, cabinete de avocatură și afaceri locale din România." },
       { q: "Ce serviciu mi se potrivește?", a: "Dacă ai un site vechi sau lent, redesign. Dacă nu ai site, creare de website. Dacă ai site, dar nu te găsește nimeni, SEO și vizibilitate în AI. Dacă ai un site bun, dar nu ai timp de el, mentenanță. Auditul gratuit te ajută să alegi." },
-      { q: "Cât costă serviciile?", a: "Nu public prețuri fixe, pentru că fiecare proiect este diferit. Primești o ofertă clară după o discuție scurtă, iar auditul inițial este gratuit." },
+      { q: "Cât costă serviciile?", a: `Un site de prezentare pornește de la ${eur(PRICES.base.presentation, "ro")}, un site pentru clinică sau cabinet de avocatură de la ${eur(PRICES.base.clinic, "ro")}, mentenanța de la ${eur(PRICES.monthly.care.basic, "ro")} pe lună și SEO-ul de la ${eur(PRICES.monthly.seo.local, "ro")} pe lună, fără TVA. Calculatorul de cost arată suma exactă, iar auditul inițial este gratuit.` },
       { q: "Ce înseamnă un site „pregătit pentru AI”?", a: "Un site pe care asistenții AI îl pot înțelege și cita: conținut clar care răspunde la întrebări reale, date structurate, aceleași informații despre tine peste tot și acces deschis pentru roboții AI." },
       { q: "Pot combina serviciile?", a: "Da. Cel mai des: redesign plus SEO și vizibilitate în AI, sau site nou plus mentenanță după lansare." },
       { q: "Pe ce platforme construiești site-urile?", a: "Next.js pentru site-uri în cod propriu, Webflow dacă vrei să editezi singur vizual, Shopify sau Medusa pentru magazine online. Pentru mentenanță lucrez și cu WordPress." },
@@ -32,7 +33,7 @@ export const faqs = {
     en: [
       { q: "What services does Dragoș Catană offer?", a: "New websites, website redesign, SEO and visibility in AI assistants (GEO), and website maintenance, for clinics, law firms and local businesses in Romania." },
       { q: "Which service is right for me?", a: "If your site is old or slow, a redesign. If you have no site, a new website. If you have a site but nobody finds you, SEO and AI visibility. If your site is good but you have no time for it, maintenance. The free audit helps you choose." },
-      { q: "How much do the services cost?", a: "I don't publish fixed prices, because every project is different. You get a clear offer after a short call, and the first audit is free." },
+      { q: "How much do the services cost?", a: `A brochure site starts at ${eur(PRICES.base.presentation, "en")}, a clinic or law firm site at ${eur(PRICES.base.clinic, "en")}, maintenance at ${eur(PRICES.monthly.care.basic, "en")} a month and SEO at ${eur(PRICES.monthly.seo.local, "en")} a month, excluding VAT. The cost calculator shows the exact sum, and the first audit is free.` },
       { q: "What does an “AI-ready” website mean?", a: "A site AI assistants can understand and quote: clear content that answers real questions, structured data, the same information about you everywhere, and open access for AI crawlers." },
       { q: "Can I combine services?", a: "Yes. Most often: a redesign plus SEO and AI visibility, or a new website plus maintenance after launch." },
       { q: "Which platforms do you build on?", a: "Next.js for custom-coded sites, Webflow if you want to edit visually yourself, Shopify or Medusa for online shops. For maintenance I also work with WordPress." },
@@ -265,7 +266,7 @@ export const realQuestions = {
     en: [{ q: "I have an online shop but no orders. What am I doing wrong?", a: "Look at three numbers in your shop's analytics: how many people visit, how many add to cart and how many reach checkout. Where the number drops sharply is the problem: ads bring the wrong people, the product page doesn't convince on a phone, or checkout is hard. On a phone, check the delivery cost, delivery time, returns and payment options." }],
   },
   clinics: {
-    ro: [{ q: "Vreau un site pentru cabinetul stomatologic. La ce să mă aștept?", a: "Un site de cabinet care aduce programări are câte o pagină pentru fiecare tratament, medicii cu poze reale, adresa, programul și un buton de apel vizibil pe telefon, plus programare online sau un formular scurt. Textele respectă regulile de publicitate din codul deontologic al Colegiului Medicilor Stomatologi din România. Nu afișez prețuri fixe: primești o ofertă după o discuție scurtă." }],
-    en: [{ q: "I want a website for my dental practice. What should I expect?", a: "A practice site that brings bookings has a page for each treatment, the dentists with real photos, the address, opening hours and a call button visible on a phone, plus online booking or a short form. The copy follows the advertising rules in the code of ethics of the Romanian College of Dentists (CMSR). I don't publish fixed prices: you get an offer after a short call." }],
+    ro: [{ q: "Vreau un site pentru cabinetul stomatologic. La ce să mă aștept?", a: `Un site de cabinet care aduce programări are câte o pagină pentru fiecare tratament, medicii cu poze reale, adresa, programul și un buton de apel vizibil pe telefon, plus programare online sau un formular scurt. Textele respectă regulile de publicitate din codul deontologic al Colegiului Medicilor Stomatologi din România. Un astfel de site pornește de la ${eur(PRICES.base.clinic, "ro")} fără TVA, iar fiecare tratament în plus are pagina lui, la ${eur(PRICES.page.service, "ro")}.` }],
+    en: [{ q: "I want a website for my dental practice. What should I expect?", a: `A practice site that brings bookings has a page for each treatment, the dentists with real photos, the address, opening hours and a call button visible on a phone, plus online booking or a short form. The copy follows the advertising rules in the code of ethics of the Romanian College of Dentists (CMSR). Such a site starts at ${eur(PRICES.base.clinic, "en")} excluding VAT, and each extra treatment gets its own page, at ${eur(PRICES.page.service, "en")}.` }],
   },
 } satisfies Record<string, Bilingual>;

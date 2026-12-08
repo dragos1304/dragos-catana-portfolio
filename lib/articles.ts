@@ -536,7 +536,7 @@ export const articles: Article[] = [
     faq: [
       { q: "Ce înseamnă SEO, pe scurt?", a: "Optimizarea pentru motoarele de căutare: tot ce faci ca site-ul tău să fie găsit în Google când oamenii caută serviciile tale. Include partea tehnică a site-ului, conținutul, reputația și, pentru afacerile locale, profilul Google al afacerii." },
       { q: "Pot face SEO singur?", a: "Bazele, da: profilul Google, pagini clare pe servicii, recenzii. Partea tehnică (viteză, indexare, date structurate, migrări) cere de obicei pe cineva care lucrează zilnic cu ele." },
-      { q: "Cât costă optimizarea SEO?", a: "Depinde de cât de mult este de reparat și de concurența din domeniul și orașul tău. Eu nu afișez prețuri fixe: încep cu un audit gratuit și trimit apoi o ofertă clară." },
+      { q: "Cât costă optimizarea SEO?", a: "Depinde de cât de mult este de reparat și de concurența din domeniul și orașul tău. La mine, colaborarea lunară pornește de la 200 € pe lună, fără TVA, după un audit gratuit; toate prețurile sunt în calculatorul de cost de pe site." },
       { q: "Poate cineva să-mi garanteze locul 1 în Google?", a: "Nu. Google își schimbă algoritmii și nimeni din afară nu controlează rezultatele. Un specialist serios promite un proces măsurabil, nu o poziție." },
       { q: "Cât durează până văd rezultate din SEO?", a: "Corecturile tehnice se pot vedea în câteva săptămâni, iar pozițiile pe căutări cu concurență se construiesc de obicei în câteva luni." },
       { q: "Ce aleg: SEO sau reclame Google?", a: "Nu sunt în competiție. Reclamele aduc vizibilitate din prima zi, cât plătești; SEO-ul construiește în timp un activ care rămâne. Pentru o afacere locală mică recomand de obicei să începi cu bazele SEO și cu profilul Google." },

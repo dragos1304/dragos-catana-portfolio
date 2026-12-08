@@ -16,7 +16,7 @@ export type SiteType = (typeof siteTypes)[number];
 export const pageTypes = ["standard", "service", "profile", "article", "case", "landing"] as const;
 export type PageType = (typeof pageTypes)[number];
 
-export const features = ["booking", "advancedForm", "blog", "localSeo", "gallery", "newsletter", "whatsapp", "legal"] as const;
+export const features = ["booking", "advancedForm", "blog", "localSeo", "gallery", "newsletter", "whatsapp", "legal", "photos"] as const;
 export type Feature = (typeof features)[number];
 
 export const careLevels = ["none", "basic", "standard", "plus"] as const;
@@ -37,7 +37,10 @@ export const PRICES = {
   redesign: { migration: 150, perExistingUrl: 3 },
   /** Shop: products imported and set up; the base covers the first 50. */
   shop: { includedProducts: 50, per50Products: 40 },
-  feature: { booking: 120, advancedForm: 80, blog: 150, localSeo: 100, gallery: 80, newsletter: 60, whatsapp: 30, legal: 60 } satisfies Record<Feature, number>,
+  /** photos: a half-day professional photo session at the client's premises, with edited photos for the site. */
+  feature: { booking: 120, advancedForm: 80, blog: 150, localSeo: 100, gallery: 80, newsletter: 60, whatsapp: 30, legal: 60, photos: 250 } satisfies Record<Feature, number>,
+  /** GEO optimisation of an existing site (implementing the audit), one-off range. */
+  geo: { from: 250, to: 600 },
   /** Delivery in under two weeks: a share of the one-off total. */
   rush: 0.2,
   monthly: {
