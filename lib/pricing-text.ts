@@ -1,4 +1,4 @@
-import { INCLUDED_PAGES, type Care, type Feature, type PageType, type Seo, type SiteType } from "./pricing";
+import { INCLUDED_PAGES, type Care, type Feature, type LocalSeoPart, type PageType, type Seo, type SiteType } from "./pricing";
 
 /** Labels for the estimator, in both languages. Prices come only from lib/pricing.ts. */
 export const pricingText = {
@@ -19,9 +19,18 @@ export const pricingText = {
     } satisfies Record<PageType, [string, string]>,
     featuresQ: "Funcții",
     features: {
-      booking: "Programări online", advancedForm: "Formular avansat (pași, fișiere)", blog: "Secțiune de articole (blog)", localSeo: "SEO local și profil Google",
+      booking: "Programări online", advancedForm: "Formular avansat (pași, fișiere)", blog: "Secțiune de articole (blog)",
       gallery: "Galerie sau portofoliu cu filtre", newsletter: "Abonare la newsletter", whatsapp: "Buton WhatsApp", legal: "Pagini legale (confidențialitate, cookie-uri, termeni)", photos: "Fotografii profesionale (ședință foto de o jumătate de zi, fotografii editate)",
     } satisfies Record<Feature, string>,
+    localH: "Optimizare SEO locală", localAll: "Tot pachetul", localSave: "20% mai ieftin împreună",
+    localQ: "Optimizare SEO locală?", localYes: "Da, tot pachetul (−20%)", localNo: "Nu acum",
+    local: {
+      googleProfile: ["Profil Google (Google Business Profile)", "creare sau preluare, categorii, servicii, program, fotografii"],
+      directories: ["Cataloage relevante", "înscriere în cataloagele locale și de domeniu care contează"],
+      consistency: ["Verificarea consecvenței pe internet", "același nume, adresă și telefon peste tot, cu corecturi"],
+      pageSeo: ["SEO local pe fiecare pagină", "titlu, descriere, oraș și date structurate locale, la fiecare pagină"],
+    } satisfies Record<LocalSeoPart, [string, string]>,
+    perPage: "/pagină",
     included: "inclus",
     existingUrls: "Câte pagini are site-ul actual?", products: "Câte produse?",
     rush: "Livrare urgentă (sub 2 săptămâni)",
@@ -33,7 +42,7 @@ export const pricingText = {
     lines: {
       base: (t: string) => `Pachet de bază: ${t} (${INCLUDED_PAGES} pagini incluse)`,
       copy: "Texte scrise de mine, pe pagină", languages: "Limbă suplimentară (traducere adaptată și SEO)", migration: "Plan de migrare și redirecționări 301",
-      migrationUrls: "Adrese vechi mapate și redirecționate", products: "Produse importate, la fiecare 50 peste primele 50", rush: "Livrare urgentă (+20%)",
+      migrationUrls: "Adrese vechi mapate și redirecționate", products: "Produse importate, la fiecare 50 peste primele 50", rush: "Livrare urgentă (+20%)", localPackage: "Reducere pentru tot pachetul SEO local (−20%)",
     },
     cta: "Cere oferta exactă", audit: "Începe cu auditul gratuit", copied: "Copiat", copyEstimate: "Copiază estimarea",
     toAdvanced: "Vrei să alegi tipurile de pagini și funcțiile? Treci la estimarea detaliată.",
@@ -55,9 +64,18 @@ export const pricingText = {
     } satisfies Record<PageType, [string, string]>,
     featuresQ: "Features",
     features: {
-      booking: "Online booking", advancedForm: "Advanced form (steps, file upload)", blog: "Articles section (blog)", localSeo: "Local SEO and Google profile",
+      booking: "Online booking", advancedForm: "Advanced form (steps, file upload)", blog: "Articles section (blog)",
       gallery: "Gallery or filterable portfolio", newsletter: "Newsletter sign-up", whatsapp: "WhatsApp button", legal: "Legal pages (privacy, cookies, terms)", photos: "Professional photos (half-day photo session, edited photos)",
     } satisfies Record<Feature, string>,
+    localH: "Local SEO optimisation", localAll: "The whole package", localSave: "20% cheaper together",
+    localQ: "Local SEO optimisation?", localYes: "Yes, the whole package (−20%)", localNo: "Not now",
+    local: {
+      googleProfile: ["Google profile (Google Business Profile)", "set-up or takeover, categories, services, hours, photos"],
+      directories: ["Relevant directories", "listings in the local and trade directories that matter"],
+      consistency: ["Consistency check across the internet", "the same name, address and phone everywhere, with fixes"],
+      pageSeo: ["Local SEO on every page", "title, description, city and local structured data on each page"],
+    } satisfies Record<LocalSeoPart, [string, string]>,
+    perPage: "/page",
     included: "included",
     existingUrls: "How many pages does the current site have?", products: "How many products?",
     rush: "Rush delivery (under 2 weeks)",
@@ -69,7 +87,7 @@ export const pricingText = {
     lines: {
       base: (t: string) => `Base package: ${t} (${INCLUDED_PAGES} pages included)`,
       copy: "Copy written by me, per page", languages: "Extra language (adapted translation and SEO)", migration: "Migration plan and 301 redirects",
-      migrationUrls: "Old addresses mapped and redirected", products: "Products imported, per 50 beyond the first 50", rush: "Rush delivery (+20%)",
+      migrationUrls: "Old addresses mapped and redirected", products: "Products imported, per 50 beyond the first 50", rush: "Rush delivery (+20%)", localPackage: "Discount for the whole local SEO package (−20%)",
     },
     cta: "Ask for the exact offer", audit: "Start with the free audit", copied: "Copied", copyEstimate: "Copy the estimate",
     toAdvanced: "Want to choose page types and features? Switch to the detailed estimate.",

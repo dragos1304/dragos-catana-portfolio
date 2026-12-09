@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { estimate, formatEur, INCLUDED_PAGES, PRICES, simpleEstimate } from "@/lib/pricing";
+import { estimate, formatEur, INCLUDED_PAGES, localSeoQuote, PRICES, simpleEstimate } from "@/lib/pricing";
 
 describe("price model", () => {
   it("charges the base package alone for the included pages", () => {
@@ -25,8 +25,22 @@ describe("price model", () => {
   });
 
   it("does not charge features the type already includes", () => {
-    const e = estimate({ type: "clinic", pages: {}, copy: false, languages: 1, features: ["localSeo"] });
-    expect(e.oneOff).toBe(PRICES.base.clinic);
+    const e = estimate({ type: "shop", pages: {}, copy: false, languages: 1, features: ["legal"] });
+    expect(e.oneOff).toBe(PRICES.base.shop);
+  });
+
+  it("prices local SEO per part, the on-page part per page, and the full package 20% cheaper", () => {
+    const L = PRICES.localSeo;
+    const one = estimate({ type: "clinic", pages: { service: 3 }, copy: false, languages: 1, features: [], localSeo: ["googleProfile"] });
+    expect(one.oneOff - PRICES.base.clinic - 3 * PRICES.page.service).toBe(L.googleProfile);
+    const pageOnly = estimate({ type: "clinic", pages: { service: 3 }, copy: false, languages: 1, features: [], localSeo: ["pageSeo"] });
+    expect(pageOnly.lines.find((l) => l.key === "local.pageSeo")).toMatchObject({ qty: 8, unit: L.pageSeo });
+    const all = estimate({ type: "clinic", pages: { service: 3 }, copy: false, languages: 1, features: [], localSeo: ["googleProfile", "directories", "consistency", "pageSeo"] });
+    const sum = L.googleProfile + L.directories + L.consistency + 8 * L.pageSeo;
+    expect(all.oneOff - PRICES.base.clinic - 3 * PRICES.page.service).toBe(sum - Math.round(sum * 0.2));
+    expect(localSeoQuote(8).package).toBe(sum - Math.round(sum * 0.2));
+    const three = estimate({ type: "clinic", pages: {}, copy: false, languages: 1, features: [], localSeo: ["googleProfile", "directories", "consistency"] });
+    expect(three.lines.some((l) => l.key === "localPackage")).toBe(false);
   });
 
   it("adds redesign migration, shop products and rush", () => {
@@ -48,9 +62,9 @@ describe("price model", () => {
     // Brochure site, 8 pages, copy by Dragoș: 600–1,200 €.
     expect(simpleEstimate("presentation", 8, true, 1).oneOff).toBeGreaterThanOrEqual(600);
     expect(simpleEstimate("presentation", 8, true, 1).oneOff).toBeLessThanOrEqual(1200);
-    // Clinic, 4 specialties, 2 doctors, copy, online booking: 800–1,600 €.
+    // Clinic, 4 specialties, 2 doctors, copy, online booking (local SEO priced apart since 8 Dec 2026): 700–1,600 €.
     const clinic = estimate({ type: "clinic", pages: { service: 4, profile: 2 }, copy: true, languages: 1, features: ["booking"] }).oneOff;
-    expect(clinic).toBeGreaterThanOrEqual(800);
+    expect(clinic).toBeGreaterThanOrEqual(700);
     expect(clinic).toBeLessThanOrEqual(1600);
     // Shop with 100 products: 1,000–2,200 €.
     const shop = estimate({ type: "shop", pages: { standard: 2 }, copy: false, languages: 1, features: [], products: 100 }).oneOff;

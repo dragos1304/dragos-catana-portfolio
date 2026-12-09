@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PriceEstimator } from "@/components/PriceEstimator";
 import { pricingText } from "@/lib/pricing-text";
 import { abs, breadcrumb } from "@/lib/schema";
-import { careLevels, features, formatEur, INCLUDED_PAGES, pageTypes, PRICES, seoLevels, siteTypes } from "@/lib/pricing";
+import { careLevels, features, formatEur, INCLUDED_PAGES, localSeoParts, localSeoQuote, pageTypes, PRICES, seoLevels, siteTypes } from "@/lib/pricing";
 import { site } from "@/lib/site-config";
 import { getArticle } from "@/lib/articles";
 import Link from "next/link";
@@ -53,7 +53,7 @@ const copy = {
     note: "Toate prețurile sunt în euro, fără TVA. Domeniul și găzduirea le plătești direct, pe numele tău. Estimarea nu este o ofertă: o confirm după o discuție scurtă.",
     faq: [
       { q: "Cât costă un site de prezentare în 2026?", a: `La mine, un site de prezentare pornește de la ${formatEur(PRICES.base.presentation, "ro")} fără TVA, cu ${INCLUDED_PAGES} pagini incluse. Un site cu 8 pagini și texte scrise de mine ajunge de obicei la aproximativ 1.000–1.100 €. Calculatorul de mai sus îți arată suma exactă pentru ce alegi.` },
-      { q: "Cât costă un site pentru o clinică sau un cabinet de avocatură?", a: `Pachetul pornește de la ${formatEur(PRICES.base.clinic, "ro")} fără TVA și include SEO local și profilul Google. Fiecare specialitate sau domeniu de practică are pagina ei, la ${formatEur(PRICES.page.service, "ro")}, iar fiecare medic sau avocat un profil, la ${formatEur(PRICES.page.profile, "ro")}.` },
+      { q: "Cât costă un site pentru o clinică sau un cabinet de avocatură?", a: `Pachetul pornește de la ${formatEur(PRICES.base.clinic, "ro")} fără TVA. SEO-ul local se adaugă separat: profilul Google, cataloagele, verificarea datelor și SEO local pe fiecare pagină, fiecare cu prețul lui sau toate împreună cu 20% mai ieftin. Fiecare specialitate sau domeniu de practică are pagina ei, la ${formatEur(PRICES.page.service, "ro")}, iar fiecare medic sau avocat un profil, la ${formatEur(PRICES.page.profile, "ro")}.` },
       { q: "De ce costă paginile diferit?", a: "Pentru că munca diferă. O pagină de serviciu are nevoie de structură, întrebări frecvente și SEO pe căutarea ei; un profil de persoană este mai simplu. Așa plătești pentru ce primești, nu un preț mediu." },
       { q: "Ce nu este inclus în preț?", a: "Domeniul și găzduirea, pe care le plătești direct, pe numele tău, fotografiile profesionale și reclamele plătite. Textele sunt incluse doar dacă alegi să le scriu eu." },
       { q: "Estimarea din calculator este prețul final?", a: "Este o estimare făcută după aceleași reguli pe care le folosesc în ofertă. Prețul final îl confirm după o discuție scurtă, când știu exact ce pagini și funcții îți trebuie." },
@@ -96,7 +96,7 @@ const copy = {
     note: "All prices are in euro, excluding VAT. You pay the domain and hosting directly, in your name. An estimate is not an offer: I confirm it after a short call.",
     faq: [
       { q: "How much does a brochure website cost in 2026?", a: `With me, a brochure website starts at ${formatEur(PRICES.base.presentation, "en")} excluding VAT, with ${INCLUDED_PAGES} pages included. An 8-page site with copy written by me usually comes to about €1,000–1,100. The calculator above shows the exact sum for your choices.` },
-      { q: "How much does a clinic or law firm website cost?", a: `The package starts at ${formatEur(PRICES.base.clinic, "en")} excluding VAT and includes local SEO and the Google profile. Each specialty or practice area gets its own page, at ${formatEur(PRICES.page.service, "en")}, and each doctor or lawyer a profile, at ${formatEur(PRICES.page.profile, "en")}.` },
+      { q: "How much does a clinic or law firm website cost?", a: `The package starts at ${formatEur(PRICES.base.clinic, "en")} excluding VAT. Local SEO is added separately: the Google profile, directories, the consistency check and local SEO on every page, each at its own price or all together 20% cheaper. Each specialty or practice area gets its own page, at ${formatEur(PRICES.page.service, "en")}, and each doctor or lawyer a profile, at ${formatEur(PRICES.page.profile, "en")}.` },
       { q: "Why do pages cost different amounts?", a: "Because the work differs. A service page needs structure, FAQs and SEO for its search; a person profile is simpler. So you pay for what you get, not an average." },
       { q: "What isn't included in the price?", a: "The domain and hosting, which you pay directly in your name, professional photos and paid ads. Copy is included only if you choose to have me write it." },
       { q: "Is the calculator's estimate the final price?", a: "It's an estimate built with the same rules I use in offers. I confirm the final price after a short call, once I know exactly which pages and features you need." },
@@ -180,6 +180,10 @@ export function CalculatorPage({ lang }: { lang: Lang }) {
         <PriceTable title={c.baseH} cols={c.baseCols} rows={siteTypes.map((s) => [t.types[s], s === "redesign" ? `${formatEur(PRICES.base.redesign + PRICES.redesign.migration, lang)}+` : formatEur(PRICES.base[s], lang)])} />
         <PriceTable title={c.pageH} cols={c.pageCols} rows={pageTypes.map((p) => [t.pageTypes[p][0], t.pageTypes[p][1], formatEur(PRICES.page[p], lang)])} />
         <PriceTable title={c.extraH} cols={c.extraCols} rows={c.extras} />
+        <PriceTable title={t.localH} cols={c.featCols} rows={[
+          ...localSeoParts.map((p) => [`${t.local[p][0]}: ${t.local[p][1]}`, p === "pageSeo" ? `${formatEur(PRICES.localSeo.pageSeo, lang)}${t.perPage}` : formatEur(PRICES.localSeo[p], lang)]),
+          [`${t.localAll} (${t.localSave}), ${lang === "ro" ? "exemplu pentru 8 pagini" : "example for 8 pages"}`, formatEur(localSeoQuote(8).package, lang)],
+        ]} />
         <PriceTable title={c.featH} cols={c.featCols} rows={features.map((f) => [t.features[f], formatEur(PRICES.feature[f], lang)])} />
         <PriceTable title={c.monthlyH} cols={c.monthlyCols} rows={[
           ...careLevels.filter((k) => k !== "none").map((k) => [t.care[k], `${formatEur(PRICES.monthly.care[k], lang)}${per}`]),

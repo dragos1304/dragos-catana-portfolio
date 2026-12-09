@@ -2,8 +2,8 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  careLevels, estimate, features, formatEur, includedFeatures, INCLUDED_PAGES, pageTypes, PRICES, seoLevels, simpleEstimate, siteTypes,
-  type Care, type Estimate, type Feature, type LineKey, type PageType, type Seo, type SiteType,
+  careLevels, estimate, features, formatEur, includedFeatures, INCLUDED_PAGES, localSeoParts, localSeoQuote, pageTypes, PRICES, seoLevels, simpleEstimate, siteTypes,
+  type Care, type Estimate, type Feature, type LineKey, type LocalSeoPart, type PageType, type Seo, type SiteType,
 } from "@/lib/pricing";
 import { href, type Lang } from "@/lib/site-map";
 
@@ -16,9 +16,10 @@ function lineLabel(key: LineKey, t: T, type: SiteType) {
   if (kind === "base") return t.lines.base(t.types[type]);
   if (kind === "page") return t.pageTypes[sub as PageType][0];
   if (kind === "feature") return t.features[sub as Feature];
+  if (kind === "local") return t.local[sub as LocalSeoPart][0];
   if (kind === "care") return t.care[sub as Care];
   if (kind === "seo") return t.seo[sub as Seo];
-  return t.lines[kind as "copy" | "languages" | "migration" | "migrationUrls" | "products" | "rush"];
+  return t.lines[kind as "copy" | "languages" | "migration" | "migrationUrls" | "products" | "rush" | "localPackage"];
 }
 
 const box = "rounded-md border border-ink/20 bg-white";
@@ -88,14 +89,19 @@ export function PriceEstimator({ lang }: { lang: Lang }) {
   const [rush, setRush] = useState(false);
   const [care, setCare] = useState<Care>("none");
   const [seo, setSeo] = useState<Seo>("none");
+  const [localParts, setLocalParts] = useState<LocalSeoPart[]>([]);
+  const [simpleLocal, setSimpleLocal] = useState(false);
 
   const e = useMemo(
     () => mode === "simple"
-      ? simpleEstimate(type, total, copy, languages)
-      : estimate({ type, pages, copy, languages, features: feats, existingUrls, products, rush, care, seo }),
-    [mode, type, total, copy, languages, pages, feats, existingUrls, products, rush, care, seo],
+      ? simpleEstimate(type, total, copy, languages, simpleLocal)
+      : estimate({ type, pages, copy, languages, features: feats, localSeo: localParts, existingUrls, products, rush, care, seo }),
+    [mode, type, total, copy, languages, pages, feats, localParts, simpleLocal, existingUrls, products, rush, care, seo],
   );
 
+  const allLocal = localSeoParts.every((p) => localParts.includes(p));
+  const toggleLocal = (p: LocalSeoPart) => setLocalParts((x) => (x.includes(p) ? x.filter((y) => y !== p) : [...x, p]));
+  const quote = localSeoQuote(mode === "simple" ? Math.max(INCLUDED_PAGES, total) : e.pages);
   const toggle = (f: Feature) => setFeats((x) => (x.includes(f) ? x.filter((y) => y !== f) : [...x, f]));
   const legend = "text-base font-bold text-ink";
 
@@ -108,8 +114,8 @@ export function PriceEstimator({ lang }: { lang: Lang }) {
         ))}
       </div>
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <form className="space-y-8" onSubmit={(ev) => ev.preventDefault()}>
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <form className="min-w-0 space-y-8" onSubmit={(ev) => ev.preventDefault()}>
           <fieldset>
             <legend className={legend}>{t.type}</legend>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -154,6 +160,39 @@ export function PriceEstimator({ lang }: { lang: Lang }) {
             </div>
           </fieldset>
 
+          {mode === "simple" ? (
+            <fieldset>
+              <legend className={legend}>{t.localQ}</legend>
+              <p className="mt-1 text-sm text-muted">{localSeoParts.map((p) => t.local[p][0]).join(" · ")}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button type="button" aria-pressed={simpleLocal} onClick={() => setSimpleLocal(true)} className={chip(simpleLocal)}>{t.localYes} · {formatEur(quote.package, lang)}</button>
+                <button type="button" aria-pressed={!simpleLocal} onClick={() => setSimpleLocal(false)} className={chip(!simpleLocal)}>{t.localNo}</button>
+              </div>
+            </fieldset>
+          ) : (
+            <fieldset>
+              <legend className={legend}>{t.localH}</legend>
+              <div className="mt-3 rounded-md border border-ink/15 bg-white">
+                <label className="flex min-h-11 cursor-pointer items-center gap-3 border-b border-ink/15 p-3">
+                  <input type="checkbox" className="h-5 w-5 accent-[var(--color-ink)]" checked={allLocal} onChange={() => setLocalParts(allLocal ? [] : [...localSeoParts])} />
+                  <span className="flex-1 text-sm font-bold">{t.localAll} <span className="font-normal text-orange-ink">· {t.localSave}</span></span>
+                  <span className="whitespace-nowrap text-sm"><span className="text-muted line-through">{formatEur(quote.sum, lang)}</span> <strong>{formatEur(quote.package, lang)}</strong></span>
+                </label>
+                <ul className="divide-y divide-line">
+                  {localSeoParts.map((p) => (
+                    <li key={p}>
+                      <label className="flex min-h-11 cursor-pointer items-start gap-3 p-3">
+                        <input type="checkbox" className="mt-0.5 h-5 w-5 accent-[var(--color-ink)]" checked={localParts.includes(p)} onChange={() => toggleLocal(p)} />
+                        <span className="flex-1 text-sm"><span className="font-semibold">{t.local[p][0]}</span><span className="block text-muted">{t.local[p][1]}</span></span>
+                        <span className="whitespace-nowrap text-sm text-muted">{p === "pageSeo" ? `${formatEur(PRICES.localSeo.pageSeo, lang)}${t.perPage}` : formatEur(PRICES.localSeo[p], lang)}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </fieldset>
+          )}
+
           {mode === "advanced" && (
             <>
               {type === "redesign" && (
@@ -191,11 +230,11 @@ export function PriceEstimator({ lang }: { lang: Lang }) {
               </fieldset>
               <fieldset>
                 <legend className={legend}>{t.afterQ}</legend>
-                <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <select aria-label={t.care.basic} value={care} onChange={(ev) => setCare(ev.target.value as Care)} className="min-h-11 rounded-md border border-ink/25 bg-white px-3">
+                <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <select aria-label={t.care.basic} value={care} onChange={(ev) => setCare(ev.target.value as Care)} className="min-h-11 w-full min-w-0 rounded-md border border-ink/25 bg-white px-3">
                     {careLevels.map((c) => <option key={c} value={c}>{t.care[c]}{PRICES.monthly.care[c] ? ` · ${formatEur(PRICES.monthly.care[c], lang)}${t.perMonth}` : ""}</option>)}
                   </select>
-                  <select aria-label={t.seo.local} value={seo} onChange={(ev) => setSeo(ev.target.value as Seo)} className="min-h-11 rounded-md border border-ink/25 bg-white px-3">
+                  <select aria-label={t.seo.local} value={seo} onChange={(ev) => setSeo(ev.target.value as Seo)} className="min-h-11 w-full min-w-0 rounded-md border border-ink/25 bg-white px-3">
                     {seoLevels.map((s) => <option key={s} value={s}>{t.seo[s]}{PRICES.monthly.seo[s] ? ` · ${formatEur(PRICES.monthly.seo[s], lang)}${t.perMonth}` : ""}</option>)}
                   </select>
                 </div>

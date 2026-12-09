@@ -53,19 +53,20 @@ One file holds every number; the calculator, the price tables on `/calculator-co
 
 | Part | Rule | Draft number |
 |---|---|---|
-| Base package, 5 pages included | Prezentare / Clinică / Cabinet de avocatură / Magazin / Redesign | 600 / 800 / 800 / 1.000 / 450 + 150 migrare |
+| Base package, 5 pages included | Prezentare / Clinică / Cabinet de avocatură / Magazin / Redesign | 600 / 700 / 700 / 1.000 / 450 + 150 migrare |
 | Extra page, by type (linear) | Simplă / Serviciu sau specialitate / Profil persoană / Articol / Studiu de caz / Pagină de campanie | 40 / 70 / 30 / 50 / 60 / 120 € |
 | Copywriting by Dragoș | per page, all pages | 30 € |
 | Extra language | fixed + per page | 150 € + 25 €/pagină |
 | Redesign | each old URL mapped and redirected | 3 € |
 | Shop | each 50 products beyond the first 50 | 40 € |
-| Features | Programări / Formular avansat / Blog / SEO local (inclus la clinici și avocați) / Galerie / Newsletter / WhatsApp / Pagini legale (incluse la magazin) / Fotografii profesionale (ședință de o jumătate de zi, fotografii editate) | 120 / 80 / 150 / 100 / 80 / 60 / 30 / 60 / 250 € |
+| Features | Programări / Formular avansat / Blog / Galerie / Newsletter / WhatsApp / Pagini legale (incluse la magazin) / Fotografii profesionale (ședință de o jumătate de zi, fotografii editate) | 120 / 80 / 150 / 80 / 60 / 30 / 60 / 250 € |
+| Optimizare SEO locală (8 Dec 2026: per page, no longer in the clinic/law base) | Profil Google / Cataloage relevante / Verificarea consecvenței NAP / SEO local pe fiecare pagină; toate patru = pachet −20% | 90 / 70 / 50 € / 15 €/pagină |
 | Optimizare GEO (site existent, o dată) | range | 250–600 € |
 | Rush (under 2 weeks) | on the one-off total | +20% |
 | Maintenance | Bază / Standard / Plus | 20 / 40 / 60 €/lună |
 | SEO and AI | Local / Standard / Extins | 200 / 320 / 450 €/lună |
 
-Examples: an 8-page brochure site with copy and legal pages = 600 + 3×70 + 8×30 + 60 = **1.110 €**. A clinic with 3 specialties, 2 doctors, copy, legal pages and online booking = 800 + 210 + 60 + 300 + 60 + 120 = **1.550 €**.
+Examples: an 8-page brochure site with copy and legal pages = 600 + 3×70 + 8×30 + 60 = **1.110 €**. A clinic with 3 specialties, 2 doctors, copy, legal pages and online booking = 700 + 210 + 60 + 300 + 60 + 120 = **1.450 €**; with the whole local SEO package for 10 pages (90 + 70 + 50 + 150 = 360 €, −20%) **+288 € = 1.738 €**.
 
 ## 5. Website cost calculator (built, not live)
 `/calculator-cost-site/` and `/en/website-cost-calculator/` (components/PriceEstimator.tsx, components/pages/CalculatorPage.tsx). **Kept out of the build** until §3 is done: the route folders start with "_" and `UNPUBLISHED` in `lib/site-map.ts` keeps the page out of the sitemap and llms.txt, so the weekday article deploys can't publish draft prices. To publish: rename the two folders without "_", remove "calculator" from `UNPUBLISHED`, link it from the services pages, build, deploy.
