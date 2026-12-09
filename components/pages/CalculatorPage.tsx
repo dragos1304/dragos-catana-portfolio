@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
-import { Breadcrumbs, CtaBand, Eyebrow, FAQ, H2, Section } from "@/components/ui";
+import { Breadcrumbs, CtaBand, FAQ, H2, Section } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { PriceEstimator } from "@/components/PriceEstimator";
 import { pricingText } from "@/lib/pricing-text";
@@ -20,7 +20,8 @@ const copy = {
   ro: {
     meta: { title: "Calculator cost site: cât costă un site în 2026", description: "Calculează cât costă un site de prezentare, pentru clinică, cabinet de avocatură sau magazin online: pachet de bază și preț pe pagină, cu fiecare cost explicat." },
     eyebrow: "Calculator cost site",
-    h1: "Cât costă un site? Calculează în 30 de secunde.",
+    h1: "Cât costă un site? Calculează aici.",
+    short: `Pachet de bază cu ${INCLUDED_PAGES} pagini, apoi preț pe fiecare pagină în plus. Vezi fiecare cost, fără TVA.`,
     lead: `Fiecare site pornește de la un pachet de bază cu ${INCLUDED_PAGES} pagini. Fiecare pagină în plus costă după tipul ei, iar restul (texte, limbi, funcții) se adaugă separat. Vezi exact din ce se compune prețul.`,
     statsH2: "Pe scurt: cât costă un site în România",
     stats: [
@@ -63,7 +64,8 @@ const copy = {
   en: {
     meta: { title: "Website cost calculator: what a website costs", description: "Work out what a brochure, clinic, law firm or shop website costs in Romania: a base package plus a price per page, with every cost explained." },
     eyebrow: "Website cost calculator",
-    h1: "What does a website cost? Find out in 30 seconds.",
+    h1: "What does a website cost? Work it out here.",
+    short: `A base package with ${INCLUDED_PAGES} pages, then a price for each extra page. Every cost shown, excluding VAT.`,
     lead: `Every site starts from a base package with ${INCLUDED_PAGES} pages. Each extra page is priced by its type, and the rest (copy, languages, features) is added separately. You see exactly what makes up the price.`,
     statsH2: "In short: what a website costs in Romania",
     stats: [
@@ -144,18 +146,17 @@ export function CalculatorPage({ lang }: { lang: Lang }) {
         breadcrumb(crumbs),
         { "@context": "https://schema.org", "@type": "WebApplication", name: c.eyebrow, url: abs(href("calculator", lang)), applicationCategory: "BusinessApplication", operatingSystem: "Any", inLanguage: lang === "ro" ? "ro-RO" : "en", offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, provider: { "@id": `${site.url}/#person` } },
       ]} />
-      <section className="border-b border-line bg-paper">
-        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-          <Breadcrumbs lang={lang} items={[{ name: crumbs[0].name, href: crumbs[0].path }, { name: crumbs[1].name }]} />
-          <Eyebrow>{c.eyebrow}</Eyebrow>
-          <h1 className="max-w-3xl font-serif text-[2.5rem] font-extrabold leading-[1] sm:text-6xl">{c.h1}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{c.lead}</p>
+      {/* Compact header: the calculator itself is the first thing in view, on a phone and on a computer. */}
+      <section id="calculator" className="bg-canvas">
+        <div className="mx-auto w-full max-w-6xl px-5 pb-12 pt-5 sm:px-8 sm:pb-16 sm:pt-7">
+          <Breadcrumbs lang={lang} className="mb-2" items={[{ name: crumbs[0].name, href: crumbs[0].path }, { name: crumbs[1].name }]} />
+          <h1 className="font-serif text-[1.75rem] font-extrabold leading-[1.1] sm:text-4xl">{c.h1}</h1>
+          <p className="mt-1.5 max-w-3xl text-[15px] leading-snug text-muted sm:text-base">{c.short}</p>
+          <div className="mt-5">
+            <PriceEstimator lang={lang} />
+          </div>
         </div>
       </section>
-
-      <Section id="calculator" tint>
-        <PriceEstimator lang={lang} />
-      </Section>
 
       <Section id="pe-scurt">
         <H2>{c.statsH2}</H2>
@@ -174,6 +175,7 @@ export function CalculatorPage({ lang }: { lang: Lang }) {
 
       <Section id="cum-calculez-pretul" tint>
         <H2>{c.howH2}</H2>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{c.lead}</p>
         <ol className="mt-6 max-w-3xl list-decimal space-y-3 pl-5 text-lg leading-relaxed text-muted">
           {c.how.map((h) => <li key={h}>{h}</li>)}
         </ol>

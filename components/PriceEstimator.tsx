@@ -48,12 +48,12 @@ function Result({ e, t, lang, type }: { e: Estimate; t: T; lang: Lang; type: Sit
     ...(e.monthly ? [...monthlyLines.map((l) => `- ${lineLabel(l.key, t, type)}: ${formatEur(l.total, lang)}${t.perMonth}`), `${t.monthly}: ${formatEur(e.monthly, lang)}${t.perMonth}`] : []),
   ].join("\n");
   return (
-    <div id="estimare" className={`${box} scroll-mt-24 p-6 lg:sticky lg:top-24`} aria-live="polite">
+    <div id="estimare" className={`${box} scroll-mt-24 p-5 lg:sticky lg:top-24`} aria-live="polite">
       <p className="text-sm font-semibold uppercase tracking-[0.12em] text-muted">{t.result}</p>
       <p className="mt-2 font-serif text-5xl font-extrabold leading-none">{formatEur(e.oneOff, lang)}</p>
       <p className="mt-1 text-sm text-muted">{t.oneOff}</p>
       {e.monthly > 0 && <p className="mt-3 font-serif text-2xl font-extrabold">+ {formatEur(e.monthly, lang)}<span className="text-base font-semibold">{t.perMonth}</span></p>}
-      <p className="mt-6 text-sm font-semibold">{t.breakdown}</p>
+      <p className="mt-4 text-sm font-semibold">{t.breakdown}</p>
       <table className="mt-2 w-full text-sm">
         <tbody className="divide-y divide-line">
           {e.lines.map((l) => (
@@ -65,7 +65,7 @@ function Result({ e, t, lang, type }: { e: Estimate; t: T; lang: Lang; type: Sit
         </tbody>
       </table>
       <p className="mt-4 text-xs leading-relaxed text-muted">{t.noVat}</p>
-      <div className="mt-5 flex flex-col gap-2">
+      <div className="mt-4 flex flex-col gap-2">
         <Link href={href("contact", lang)} className="inline-flex min-h-11 items-center justify-center rounded-full bg-orange px-5 font-bold text-ink">{t.cta}</Link>
         <Link href={href("audit", lang)} className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-ink px-5 font-bold">{t.audit}</Link>
         <button type="button" onClick={() => { navigator.clipboard?.writeText(summary).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }).catch(() => {}); }}
@@ -107,7 +107,7 @@ export function PriceEstimator({ lang }: { lang: Lang }) {
 
   return (
     <div>
-      <div role="tablist" aria-label={t.result} className="mb-8 inline-flex rounded-full border border-ink/25 bg-white p-1">
+      <div role="tablist" aria-label={t.result} className="mb-5 inline-flex rounded-full border border-ink/25 bg-white p-1">
         {(["simple", "advanced"] as const).map((m) => (
           <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)}
             className={`min-h-11 rounded-full px-5 text-sm font-bold ${mode === m ? "bg-ink text-paper" : "text-ink"}`}>{t[m]}</button>
@@ -115,7 +115,7 @@ export function PriceEstimator({ lang }: { lang: Lang }) {
       </div>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <form className="min-w-0 space-y-8" onSubmit={(ev) => ev.preventDefault()}>
+        <form className="min-w-0 space-y-6" onSubmit={(ev) => ev.preventDefault()}>
           <fieldset>
             <legend className={legend}>{t.type}</legend>
             <div className="mt-3 flex flex-wrap gap-2">

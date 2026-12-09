@@ -95,9 +95,9 @@ export function Button({ href, children, variant = "primary", external, arrow = 
   );
 }
 
-export function Breadcrumbs({ items, lang = "ro" }: { items: { name: string; href?: string }[]; lang?: Lang }) {
+export function Breadcrumbs({ items, lang = "ro", className = "mb-6" }: { items: { name: string; href?: string }[]; lang?: Lang; className?: string }) {
   return (
-    <nav aria-label={ui[lang].breadcrumbs} className="mb-6 text-sm text-muted">
+    <nav aria-label={ui[lang].breadcrumbs} className={`${className} text-sm text-muted`}>
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((it, i) => (
           <li key={it.name} className="flex items-center gap-2">
