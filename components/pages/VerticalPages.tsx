@@ -57,7 +57,7 @@ const verticals: Record<Vertical, Record<Lang, Copy>> = {
         { q: "Cât costă?", a: "Depinde de numărul de pagini și de funcționalități. Primești o ofertă clară după o discuție scurtă. Auditul inițial este gratuit." },
       ],
       ctaTitle: "Vrei să vezi cum apare clinica ta acum în Google și în AI?",
-      guides: ["schema-markup-pentru-clinici-si-cabinete", "google-business-profile-ghid", "cum-verifici-daca-ai-iti-mentioneaza-afacerea", "ce-este-seo"],
+      guides: ["site-cabinet-medical", "schema-markup-pentru-clinici-si-cabinete", "google-business-profile-ghid", "cum-verifici-daca-ai-iti-mentioneaza-afacerea", "ce-este-seo"],
     },
     en: {
       meta: { title: "Websites for clinics in Romania", description: "Websites for clinics and medical practices: fast, credible, with online booking, specialty pages and visibility on Google and in AI. Get a quote." },
