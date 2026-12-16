@@ -89,7 +89,8 @@ too big to return inline; read it with jq (see `references/data-sources.md` for 
 For each keyword record: map pack position (1–3 or null), organic position (or null if not in the top 10),
 whether Google's AI Overview mentions the business (null if the overview was empty or loaded async), and who's
 #1 on the map and in organic. For the brand search record where the homepage ranks (`brandHomepageRank`) and what
-else shows up. Name collisions (a place, another person) are a finding in themselves.
+else shows up. Also search `site:<domain>` (1 credit): it can reveal a second site on a subdomain or mass-produced
+pages that compete with the main one. Name collisions (a place, another person) are a finding in themselves.
 
 ## Step 3: Google Business Profile (Firecrawl Maps, 10 credits per search)
 
@@ -161,7 +162,10 @@ Commit script changes (never `clients/`) on the current branch with a clear mess
 3. Draft the reply e-mail in `clients/<slug>/email.txt`, in the report's language (Romanian goes through `romana`):
    subject `Re: Cerere audit gratuit AI – raportul pentru <domain>`; thanks; the three priorities in one or two
    plain sentences; the booking link from `lib/site-config.ts` (Calendly, 30 minutes, no obligation); signature
-   "Dragoș Catană · dragoscatana.com · <phone>". No price lists, no extra attachments.
+   "Dragoș Catană · dragoscatana.com · <phone>". No extra attachments, and no prices unless the client asked.
+   If they asked what it would cost: offer 2–3 options that match the findings, say which one to start with, and use
+   only the published prices in `lib/pricing.ts` (euro, excluding VAT; audit implementation = `geo`, monthly work =
+   `monthly.seo`). Say that the exact price is confirmed after a call. Never invent a price or a discount.
 4. Tell Dragoș: the score, the 3–5 findings that matter most, what wasn't checked and why, credits used, and any
    script changes (commit hash). Ask whether to draft the e-mail or change something. Don't send.
 

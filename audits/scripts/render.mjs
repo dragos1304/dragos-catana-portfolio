@@ -70,7 +70,7 @@ const html = `<!doctype html><html lang="${L}"><head><meta charset="utf-8"><titl
   ${f.dryRun ? `<span class="dry">${T.dryRun}</span>` : ""}
   <div class="kicker">${T.kicker}</div>
   <h1>${T.coverTitle(audience)}</h1>
-  <div class="client"><div class="name">${esc(f.client.name)}</div><div class="meta">${esc(shortUrl(data.finalUrl))} · ${esc(f.client.city ?? "")}${f.client.type ? ` · ${esc(f.client.type)}` : ""}</div></div>
+  <div class="client"><div class="name">${esc(f.client.name)}</div><div class="meta">${[shortUrl(data.finalUrl), f.client.city, f.client.type].filter(Boolean).map(esc).join(" · ")}</div></div>
   <div class="teaser">${[["overall", overall], ["google", scores.google], ["ai", scores.ai]].filter(([, v]) => v != null).map(([k, v]) => `<div><b style="color:${toneColor(v)}">${v}</b><span>${k === "overall" ? T.overallScore : T.sections[k]}</span></div>`).join("")}</div>
   ${img("mobile.png") ? `<div class="phone"><img src="mobile.png" alt=""></div>` : ""}
   <div class="foot"><div class="who">${T.preparedBy}<span>${T.preparedNote}</span></div><div class="date"><b>${dateFmt(f.reportDate ?? data.collectedAt)}</b>${T.auditFree}</div></div>
