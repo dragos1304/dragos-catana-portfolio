@@ -1,0 +1,26 @@
+# Outline v2: accesibilitate-site-wcag (2026-12-16), after critic round 1 (revise, 8 issues)
+
+**Primary keyword:** wcag (260/mo, flat, DataForSEO 16 Dec 2026, provider-verified) · **Supporting:** european accessibility act (30), legea 232/2022 (no data this pull; 40 in Nov), accesibilitate site (no measurable volume)
+**SERP (Romania):** unicore.ro, startupcafe.ro, xweb.ro, digital-strategy.ec.europa.eu, wcag.ro, enic.ro, accesibilizare.ro, accesibilitateweb.ro; for the law angle stefanhodan.ro, solon.agency, siteconform.ro. No giant; small agencies and audit sellers. Winnable over months. W3C owns the bare „wcag” definition intent.
+**What they miss:** why the Romanian micro-enterprise exemption reads oddly (art. 4 alin. 5 copies the paragraph number from the directive although the paragraphs were reordered; only solon.agency notes the odd reference, without the cause); EN 301 549 V4.1.1 (ETSI, Nov 2026) not yet on the Commission's list for private services; the difference between the „declarație de accesibilitate” (public sector, OUG 112/2018) and the information required from private providers (annex 5).
+**Reader:** owner of a clinic, law firm or local business, not technical.
+**Angle panel (inline):** contrarian: most small presentation sites are not covered, and you still have reasons to fix the basics · data-led: the law and the directive side by side · buyer: what to ask for before paying for an „audit de conformare” · user pain: the patient who cannot read grey text or submit the form. **Chosen:** decide in two questions whether the law covers you, then spend 15 minutes on the checks that matter for real visitors, before you pay anyone.
+**Intent:** the target is the owner's question „WCAG / Legea 232/2022: mă privește?”; the bare „wcag” definition is served in the short answer and H2 2.
+**Word target:** 1,900–2,200 incl. FAQ; tables max 3 columns.
+**H1:** WCAG și Legea 232/2022: trebuie să fie accesibil site-ul firmei tale?
+**Meta title:** WCAG și Legea 232/2022: ce trebuie să știe firma ta
+**Slug:** accesibilitate-site-wcag
+
+**Hook (RO):** „Să presupunem că primești un e-mail: site-ul tău nu respectă Legea 232/2022 și riști amendă, iar oferta de audit este atașată.” Plausible scenario, not a claimed wave. Direct answer within the first 80 words: probably not covered if nobody concludes a contract on the site; if they do, the size of the firm matters. Then a 60-word WCAG definition. „Nu sunt jurist.”
+
+1. **H2 Te privește Legea 232/2022? Două întrebări** In force for services since 28 June 2025 (art. 2(3), art. 30). Q1: can a consumer conclude a contract on the site? Q2: are you a micro-enterprise? Table, 3 columns (site / răspuns / de ce): presentation site with phone and contact form = in principle no; booking request without payment = neclar, ask; shop or paid booking = yes, then Q2; sells only to firms = in principle no (consumer definition); public institution = other act, OUG 112/2018.
+2. **H2 Ce este WCAG și unde apare în lege** A/AA/AAA, 2.2; the law names no WCAG version, only results (perceptibile, utilizabile, inteligibile, solide). EN 301 549 V4.1.1 uses WCAG 2.2 (ETSI, W3C). Commission list re-read 16 Dec 2026: under accessibility only the public-sector entry, so no standard there yet for private services. (Critic asked to call V3.2.1 the current presumption of conformity: rejected, that holds only for public-sector sites.)
+3. **H2 Firmă mică: ce spune excepția și de ce textul românesc încurcă** Who counts (<10 people and ≤ €2m turnover or balance sheet). Directive: clear exemption for services. Romanian art. 4(5) points to alin. (3), which there covers only transport. Cause marked as my reading: the number probably stayed from the directive. Likely reading = exemption; confirm with ADR or a lawyer. No blanket „ești scutit”.
+4. **H2 Ce riști dacă legea te privește** ADR supervises e-commerce; art. 27(1) f)–j): 5,000–15,000 lei depending on the breach; annex 5 information in the terms (not a „declarație de accesibilitate”, which is the public-sector document); art. 29 is not a general extension.
+5. **H2 Testul de 15 minute, de pe telefon și de la tastatură** As a patient/client trying to reach you: grey text outdoors, cookie banner covering the form, form sent empty, labels, tel: link and button size (24 px is new in WCAG 2.2), text at 200%, Tab key on a laptop, price list as scanned PDF/photo. Columns: ce faci / ce ar trebui să vezi / de ce.
+6. **H2 De ce nu ajunge un widget sau un scor de 100** Commission and EDF/IAAP; W3C on tools. No Cheesy Media here.
+7. **H2 Ce îi ceri celui care îți face site-ul** Copyable message (5 requests). Closing: the single Dragoș mention: Cheesy Media automated score 96 → 100 as an honest limit, and the free visibility audit, stated as NOT an accessibility audit or legal opinion.
+
+**FAQ (7):** Este WCAG obligatoriu prin lege? · Am cabinet medical sau de avocatură: trebuie să am site accesibil? · Am un magazin online mic: sunt scutit? · Trebuie să public o declarație de accesibilitate? · Am timp până în 2030? · Un test automat dovedește că site-ul este conform? · Site-ul meu este vechi: îl repar sau îl refac?
+
+**Internal links:** /articole/ce-este-seo, /articole/10-semne-ca-site-ul-tau-este-depasit, /articole/pagespeed-insights-ghid, /servicii/redesign-website, /audit-gratuit-vizibilitate-ai
