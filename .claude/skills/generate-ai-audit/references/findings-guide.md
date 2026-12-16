@@ -8,7 +8,8 @@ the same language.
 `name` exactly as the business presents itself (with diacritics), `contact` from the form, `city`, `type` (it
 drives the wording and the schema type: dental → Dentist, legal → LegalService, clinic → MedicalClinic,
 coach/consultant/web design/SEO/marketing → ProfessionalService, otherwise LocalBusiness), `url`, `lang`,
-`competitors` from the form.
+`competitors` from the form. Optional: `scope: "online"` for businesses with no local area (see SKILL.md step 0) and
+`audience`, the plural word for the people they want to reach ("listeners", "cititorii"; with the article in Romanian).
 
 ## google
 `source`, `checkedAt`, `brandKeyword`, `brandHomepageRank` (1, a number, or null if not in the top 10),

@@ -9,13 +9,14 @@ Use mid-tier models, not flagships (his request, to keep usage low).
 
 ## ChatGPT (signed out)
 
-```
-navigate → https://chatgpt.com/?temporary-chat=true&hints=search&q=<question, URL-encoded>
-wait ~20 s (two 10 s waits), then get_page_text
-```
+Since December 2026 the `?temporary-chat=true&q=…` links redirect to a sign-in page. Use the plain homepage, which
+still works signed out and saves nothing to an account:
 
-`hints=search` forces web search. If the page shows "Log in / Sign up", it is signed out: good. Each URL is a new
-chat. A sponsored "Ad" block at the bottom is not part of the answer.
+1. `navigate → https://chatgpt.com/`, wait 4 s. "Log in / Sign up" at the top right means signed out: good.
+2. Click the input, type the question, press Return.
+3. Wait ~25 s, then get_page_text. Navigate to the homepage again for each new question.
+
+A sponsored "Ad" block at the bottom is not part of the answer. If it cites a source, note it.
 
 ## Gemini (temporary chat, Hydrogen)
 
@@ -30,6 +31,10 @@ chat. A sponsored "Ad" block at the bottom is not part of the answer.
    the screenshot means it's still thinking.
 
 ## Claude (incognito, Sonnet)
+
+The in-app browser may refuse to click or type on claude.ai ("one of Claude's own sites"). Don't look for a way
+around it: list Claude in `ai.notChecked` and give Dragoș the questions, so he can ask them himself in an incognito
+chat and paste the answers. If clicking is allowed:
 
 1. `navigate → https://claude.ai/new?incognito` (the ghost icon, top right). The page says "You're incognito".
 2. `find "Model:"` → it must say **Sonnet**. If it says Haiku or anything else, click the model button and pick

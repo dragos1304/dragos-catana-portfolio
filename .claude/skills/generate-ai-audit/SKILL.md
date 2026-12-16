@@ -55,6 +55,13 @@ The form (`lib/lead-form.ts`) e-mails Dragoș with the subject "Cerere audit gra
 - Look at the homepage text first (`curl` + strip tags) so you know what the business sells, where, and under
   which name. That decides the search keywords and the AI questions.
 
+- If only a name and a site came in (no city, type or language), take them from the site and say so to Dragoș.
+- **No local area** (podcast, publication, online shop, SaaS): set `client.scope: "online"` in findings.json and, if
+  useful, `client.audience` (e.g. "listeners"). Maps, address, opening hours and click-to-call then drop out of the
+  report and the score. Skip step 3. Search names and topics instead of "service + city", in the country the
+  audience lives in. Check the profiles that play the Maps role (Apple Podcasts, marketplaces, G2) for ratings and
+  for names that differ from the site.
+
 Keep a task list: collect → Google → Maps → AI → findings → render → review → e-mail.
 
 ## Step 1: Automatic collection (background, 5–8 min)
@@ -67,7 +74,7 @@ mkdir -p clients/<slug> && node scripts/collect.mjs --url <site> --slug <slug> -
 Run it in the background and do steps 2–4 while it runs. It measures redirects, HTTPS, robots.txt per AI bot,
 llms.txt, sitemap, up to 10 pages (titles, descriptions, H1, alt text, canonical, hreflang, JSON-LD, tel links,
 FAQ, address, prices), broken links, iPhone/desktop screenshots, mobile checks and mobile Lighthouse.
-Options: `--pages 15`, `--no-lighthouse`, `--psi`, `--only-browser` (redo screenshots only).
+Options: `--pages 15`, `--paths /a/,/b/` (key pages first: use it on content sites, where the default picks short URLs), `--no-lighthouse`, `--psi`, `--only-browser` (redo screenshots only).
 
 ## Step 2: Google rankings (Firecrawl → DataForSEO, ~1 credit per search)
 
@@ -160,6 +167,10 @@ Commit script changes (never `clients/`) on the current branch with a clear mess
 
 ## Known pitfalls
 
+- A surprising measurement (dozens of broken links, http failing, schema missing) is often the collector, not the
+  site. Confirm with `curl` or the browser before it reaches the report. Structured data added by JavaScript only
+  shows in the browser.
+- When an assistant cites a source for its recommendations, open it: the list it draws on is often the best lead.
 - DataForSEO organic `domain` comes back as `google.com`; the real site is in `website_name` / `breadcrumb`.
 - An AI Overview with `asynchronous_ai_overview: true` and no markdown was never read: use `null`, not "No".
 - Gemini's temporary mode switches off with every new chat; Claude's model picker can fall back to Haiku.

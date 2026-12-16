@@ -97,7 +97,7 @@ nou și privat**, ca să nu rămână în istoric și să nu fie influențată d
 
 | Asistent | Cum | Model |
 |---|---|---|
-| ChatGPT | fără cont: `https://chatgpt.com/?temporary-chat=true&hints=search&q=<întrebarea, URL-encoded>` | cel implicit |
+| ChatGPT | fără cont: `https://chatgpt.com/`, întrebarea scrisă în pagină (chatul temporar cere acum autentificare) | cel implicit |
 | Gemini | `gemini.google.com/app` → butonul „Turn on temporary chat” (sus, dreapta), apoi întrebarea | Hydrogen („Everyday help”), nu Neon |
 | Claude | `claude.ai/new?incognito` (pictograma cu fantoma), apoi întrebarea | Sonnet, nu Opus/Fable |
 | Perplexity | cere cont separat; dacă nu e autentificat, trece la `ai.notChecked` | – |

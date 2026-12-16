@@ -60,13 +60,18 @@ const sitemap = await readSitemaps(sitemapUrls);
 // ---------- 3. Pages ----------
 const home = await getText(finalUrl);
 const homeParsed = parsePage(finalUrl, home);
+const FEED = /\/(rss|feed|atom)(\.xml)?\/?$/i; // feeds are not pages
+const LEGAL = /(privacy|terms|cookie|gdpr|confidential|termeni|politic[ai])/i; // rarely what people search for: only used to fill up
 const candidates = new Set();
 for (const u of [...sitemap.urls, ...homeParsed.internalLinks]) {
   const clean = stripHash(u);
-  if (sameSite(clean) && !/\.(pdf|jpe?g|png|webp|gif|svg|zip|docx?|xlsx?)$/i.test(clean) && stripSlash(clean) !== stripSlash(finalUrl)) candidates.add(clean);
+  if (sameSite(clean) && !FEED.test(new URL(clean).pathname) && !/\.(pdf|jpe?g|png|webp|gif|svg|zip|docx?|xlsx?)$/i.test(clean) && stripSlash(clean) !== stripSlash(finalUrl)) candidates.add(clean);
 }
 // Prefer short, top-level paths (services, contact, about) over deep blog posts.
-const picked = [...candidates].sort((a, b) => depth(a) - depth(b) || a.length - b.length).slice(0, Math.max(0, maxPages - 1));
+// --paths /a/,/b/ puts the pages that matter for this client first (key services, best articles).
+const wanted = typeof args.paths === "string" ? args.paths.split(",").map((x) => new URL(x.trim(), origin).href) : [];
+const auto = [...candidates].sort((a, b) => LEGAL.test(a) - LEGAL.test(b) || depth(a) - depth(b) || a.length - b.length);
+const picked = [...new Set([...wanted, ...auto])].slice(0, Math.max(0, maxPages - 1));
 log(`pages: home + ${picked.length}`);
 const pages = [homeParsed];
 for (const u of picked) pages.push(parsePage(u, await getText(u)));
@@ -128,7 +133,7 @@ const data = {
   finalUrl,
   origin,
   redirectChain: chain.map(({ url, status }) => ({ url, status })),
-  httpToHttps: { chain: httpVariant.map(({ url, status }) => ({ url, status })), ok: httpVariant.at(-1)?.url?.startsWith("https:") ?? false },
+  httpToHttps: { chain: httpVariant.map(({ url, status }) => ({ url, status })), ok: httpVariant.at(-1)?.status === 0 ? null : httpVariant.at(-1)?.url?.startsWith("https:") ?? false },
   hostVariant: { tried: `https://${wwwHost}/`, chain: altHostChain.map(({ url, status }) => ({ url, status })), consolidated: altHostChain.length ? new URL(altHostChain.at(-1).url).hostname === new URL(origin).hostname : null },
   headers: pick(homeHead, ["server", "strict-transport-security", "x-robots-tag", "content-encoding", "cache-control", "x-powered-by", "cf-ray", "content-security-policy"]),
   robots: { found: robots.ok, status: robots.status, ...robotsInfo, raw: robots.ok ? robots.text.slice(0, 4000) : null },
@@ -175,12 +180,13 @@ function pick(o, keys) {
 
 async function redirectChain(url, max = 10) {
   const out = [];
-  let current = url;
+  let current = url, retried = false;
   for (let i = 0; i < max; i++) {
     let r;
     try {
       r = await fetch(current, { redirect: "manual", headers: { "user-agent": UA }, signal: AbortSignal.timeout(20000) });
     } catch (e) {
+      if (!retried) { retried = true; i--; await new Promise((ok) => setTimeout(ok, 2000)); continue; } // one retry: dropped connections
       out.push({ url: current, status: 0, error: e.cause?.code ?? e.message, headers: {} });
       return out;
     }
@@ -289,6 +295,7 @@ function parsePage(url, res) {
     try {
       const abs = new URL(href, res.url || url).href;
       if (!/^https?:/.test(abs)) return;
+      if (new URL(abs).pathname.startsWith("/cdn-cgi/")) return; // injected by Cloudflare (hidden bot traps, e-mail protection), not the site's own links
       (sameSite(abs) ? internalLinks : externalLinks).push(abs);
       anchors.push($(e).text().replace(/\s+/g, " ").trim().toLowerCase());
     } catch {}
