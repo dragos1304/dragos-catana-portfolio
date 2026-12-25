@@ -31,12 +31,24 @@ If your plan has no PHP, set `NEXT_PUBLIC_FORM_ENDPOINT` at build time to a host
 - Browsers still revalidate pages every visit (`max-age=0`); hashed assets keep their one-year cache. `/api/` (the form) is never cached.
 - **After every deploy, purge the cache:** Cloudflare → dragoscatana.com → Caching → Configuration → **Purge Everything**. Otherwise visitors can see the previous version for up to 2 hours.
 
-## 3c. Manual deploy through the File Manager (the method used so far)
+## 3c. Manual deploy through the File Manager (fallback)
 1. `npm run build`, then from `out/`: `zip -qr ../site-deploy-<date>.zip . -x "api/config.php" "*.DS_Store"`.
 2. Use a **new zip name every time**: the File Manager does not overwrite an existing file, so an old zip with the same name would be unpacked instead.
 3. Network Solutions → hosting details → File Manager → upload to `htdocs` → open the zip → **UnZip** → delete the zip.
 4. Purge the Cloudflare cache (3b), then check the site with a browser user agent.
 5. The build also writes `api/form-contract.json`, which `api/contact.php` needs. Never upload `api/config.php`.
+
+## 3d. Deploy with one command (the default since 25 Dec 2026)
+```bash
+npm run deploy
+```
+No browser needed. `scripts/deploy.sh` runs the tests and the build, uploads `out/` over SFTP, purges the Cloudflare cache and compares every page in the sitemap with the local build (`scripts/deploy-check.mjs`). It ends with `DEPLOYED <commit>` or `DEPLOY FAILED: <reason>`; repeating it is safe. `npm run deploy -- --dry-run` lists the upload and changes nothing online.
+- It refuses to run with uncommitted changes, never uploads `api/config.php` and never deletes anything on the server.
+- The passwords are in the macOS Keychain of Dragoș's Mac. To replace one, run the command and type the value when asked:
+  - SFTP: `security add-generic-password -U -a claudedeploy -s dragoscatana-sftp -w`
+  - Cloudflare token (permission Zone → Cache Purge, only dragoscatana.com): `security add-generic-password -U -a cloudflare -s dragoscatana-cf-purge -w`
+- The server's SSH key is pinned in `scripts/deploy_known_hosts`. If the upload stops with a host key error, confirm the new key with Network Solutions before replacing it.
+- 3c (File Manager in Chrome) stays as the fallback.
 
 ## 4. Automatic deploys (optional)
 `.github/workflows/deploy.yml` builds and uploads `out/` over FTPS. Add these repository secrets in GitHub (Settings → Secrets and variables → Actions): `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_DIR`. It runs on pushes to `main` and manually. Not tested yet, because it needs your hosting credentials.

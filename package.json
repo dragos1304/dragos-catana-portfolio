@@ -14,7 +14,8 @@
     "seo:gsc": "node seo/scripts/gsc.mjs",
     "seo:competitors": "node seo/scripts/competitors.mjs",
     "seo:syndicate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON seo/scripts/syndicate.mjs",
-    "postbuild": "node scripts/markdown.mjs"
+    "postbuild": "node scripts/markdown.mjs",
+    "deploy": "bash scripts/deploy.sh"
   },
   "dependencies": {
     "lucide-react": "^1.75.0",
