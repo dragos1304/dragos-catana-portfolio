@@ -1,0 +1,20 @@
+# Outline, round 2: llms-txt (31 Dec 2026)
+**H1:** llms.txt: s-ar putea să ai deja unul. Ce faci cu el
+**Meta title:** llms.txt pentru site-ul firmei: îți trebuie sau nu?
+**Slug:** llms-txt
+**Primary:** llms.txt (140, flat). **Secondary:** llms txt ce este, llms.txt WordPress / Wix, cum apar în ChatGPT (0)
+**Angle:** You may already have one you never asked for (All in One SEO turns it on by default, Wix generates it). Read what it says about your firm; don't pay separately for a new one.
+**Word target:** 1,300-1,600 incl. FAQ. Reader: non-technical clinic owner / lawyer, on a phone.
+
+**Hook:** type your address + /llms.txt. "Nothing there? Don't buy one for Google. A file there? Read it: it may be showing old prices or hours to whoever opens it."
+1. **Ce vezi când deschizi adresa** - table, 3 rows: not-found page / plain text / a normal page of the site -> meaning, what to do.
+2. **Ce este llms.txt** - three sentences: text file with a summary and links, meant for AI assistants; a 2024 proposal, not an official standard; blocks and allows nothing (robots.txt does that).
+3. **Îl citește cineva?** - Google Search ignores it, neither helps nor harms. Ahrefs, 137,210 domains, May 2026: 97% of files got no request. ByDefault's sample (15 Jul-12 Oct 2026): search/training crawlers almost never; assistants fetching for a person more often, but mostly on software documentation. Limits: samples; a fetch does not prove use. Two sentences on the Google Cloud post of 15 Dec, removed 20 Dec with an apology (attributed to Search Engine Journal), for anyone who was sold it as "Google recommends it".
+4. **Ce am găsit pe site-uri din România** - 30 addresses chosen before looking: known private hospitals, clinics, labs, law firms working in Romania; checked with a script on 31 Dec 2026; 22 answered. Real file = plain text, not a web page: 8. Not found: 13. A normal page instead of an error: 1. Sizes from under 1 KB to almost 600 KB; two files say in their own text that All in One SEO generated them. Size alone doesn't make them wrong; I didn't check their content; small, non-representative sample; nobody named.
+5. **N-am cerut fișierul. Cine l-a făcut?** - table: Wix (generated and maintained; stops updating after a manual edit; toggle to hide, reset to default) / All in One SEO (on by default; settings) / Yoast SEO (off until switched on; five most recently updated of each content type unless chosen by hand) / Rank Math (module to enable, empty until configured) / hand-made (whoever built the site).
+6. **Îl păstrezi, îl repari sau îl ștergi?** - five checks: address, phone, hours; prices and services dropped; people who left; links; statements you wouldn't put on the site (lawyers, clinics: same care, my advice, link to our articles). Rule: true and maintained = keep; wrong and someone will maintain it = fix; nobody will = switch it off, you lose nothing in Google. Five-line example of a good one (invented law office) as reference.
+7. **Merită să plătești pentru el?** - not as a separate service; fine as a small line in a bigger job; exception: software documentation / API. Disclosure in two lines: I have one, generated from the same data as my pages and prices, can't show it brought a client, not sold separately. Three questions for the seller.
+8. **Ce aș face în locul lui** - three actions: search robots allowed in robots.txt (OAI-SearchBot etc.); a page per service with clear facts; same details everywhere. Links: GEO checklist, ce-este-seo, optimizare-geo service, free audit.
+**FAQ (7, none repeats a section):** Îmi poate face rău un llms.txt? (public info only) / Trebuie să am și versiuni Markdown ale paginilor? / În ce limbă îl scriu? / Cât de des îl actualizez? / Pot cere ca roboții AI să nu-mi citească site-ul prin llms.txt? / Raportul de audit spune că îmi lipsește llms.txt: este o problemă? (Lighthouse: not applicable) / Cum aflu dacă îl citește cineva? (server logs, names can be faked)
+
+**Also:** change the FAQ in checklist-geo-afaceri-locale ("nu strică") to "check it has no old data" and link here.
