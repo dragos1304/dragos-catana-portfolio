@@ -32,7 +32,7 @@ const copy = {
     ] as [string, string, string, string][],
     statsNote: "Diferențele mari vin din ce intră în preț: un șablon completat de tine sau un site făcut de la zero, cu texte, SEO și date structurate. La mine vezi fiecare cost separat, mai sus.",
     guideText: "Vrei explicația pe larg, cu exemple și cu ce să compari între oferte?",
-    guideLink: "Citește ghidul: cât costă un site în 2026",
+    guideLink: "Citește ghidul: cât costă un site în 2027",
     howH2: "Cum calculez prețul",
     how: [
       `Pachetul de bază include design, construcție, adaptare pentru telefon, SEO tehnic, date structurate, analiză cu acord pentru cookie-uri, formular de contact, predare și primele ${INCLUDED_PAGES} pagini.`,
@@ -76,7 +76,7 @@ const copy = {
     ] as [string, string, string, string][],
     statsNote: "The big differences come from what the price includes: a template you fill in yourself, or a site built from scratch with copy, SEO and structured data. With me you see every cost separately, above.",
     guideText: "Want the full explanation, with examples and what to compare between offers?",
-    guideLink: "Read the guide: what a website costs in 2026 (in Romanian)",
+    guideLink: "Read the guide: what a website costs in 2027 (in Romanian)",
     howH2: "How I calculate the price",
     how: [
       `The base package includes design, build, mobile layout, technical SEO, structured data, analytics with cookie consent, a contact form, handover and the first ${INCLUDED_PAGES} pages.`,
